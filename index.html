@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Supreme Diagnostics, Raniganj — Quality with Affordability. 24x7 open lab: clinical pathology, hematology, biochemistry, FNAC, histology and more. Dr. Soumyee Banerjee; Dr. Dibyendu Das, Physician–Cardiologist, Mon–Fri 11 AM–5 PM. Call +91 70743 80662 or +91 89673 31008.">
 <link rel="icon" href="data:,">
-<title>Supreme Diagnostics — Raniganj | Open 24 Hours</title>
+<title>Supreme Diagnostics — Quality with Affordability | Raniganj</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400..700&family=Caveat:wght@600&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
@@ -258,8 +258,9 @@ html[lang="bn"] .hero h1{line-height:1.25}
 .dn .day img{width:199.25%;left:-57.8%;top:-47.5%}
 .dn .eve{clip-path:inset(0 0 0 var(--pos))}
 .dn .eve img{width:100%;left:0;top:0}
-.dn .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
-.dn .bar span{position:absolute;top:62%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--cta);color:var(--cta-on);display:grid;place-items:center}
+.dn .bar{position:absolute;inset:0;translate:var(--pos) 0;pointer-events:none}
+.dn .bar:before{content:"";position:absolute;inset:0 auto 0 -2px;width:4px;background:#fff}
+.dn .bar span{position:absolute;top:62%;left:0;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--cta);color:var(--cta-on);display:grid;place-items:center}
 .dn input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .dn:has(input:focus-visible){outline:3px solid var(--warm);outline-offset:3px}
 .dn .tagl{position:absolute;bottom:var(--space-3);background:var(--sign);color:#fff;font-size:15px;font-weight:700;padding:var(--space-1) var(--space-3);border-radius:var(--radius-s);pointer-events:none}
@@ -487,7 +488,17 @@ html:not(.anim) .clock{display:none}
 
 @media(max-width:360px){.action-bar .btn{font-size:13.5px;padding-inline:4px;gap:4px}.action-bar .count-pill{min-width:20px;height:20px;padding:0 5px}}
 
-@media(max-width:899px) and (max-height:760px){.after .phone{height:33svh}.screen p:nth-of-type(n+3){display:none}}
+/* No live blur behind the bottom bar on phones */
+@media(max-width:899px){.action-bar{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* The signboard's tagline, always under the name */
+.tagline{display:block;font-family:"Geist",system-ui,sans-serif;font-weight:600;letter-spacing:0;line-height:1.35}
+.brand .tagline,.screen .tagline,.chat .tagline,.visit-card .tagline,.foot-name .tagline{color:var(--cta)}
+.brand .tagline{white-space:nowrap}
+.screen .tagline{font-size:.85em}.chat .tagline{font-size:14px}.visit-card .tagline{font-size:16px;margin-top:6px}
+.receipt .tagline{color:#6b4a00}
+.foot-name b{font:400 30px/1.1 var(--serif)}.foot-name .tagline{font-size:15px;margin-top:4px}
+@media(max-width:360px){.brand b{font-size:13.5px}.brand .tagline{font-size:10.5px}}
 
 /* Clock beside the story */
 .rail{position:fixed;z-index:5;left:20px;top:50%;translate:0 -50%;color:var(--dim);font-size:14px;opacity:0;transition:opacity .4s;display:none;pointer-events:none}
@@ -503,7 +514,7 @@ footer{background:var(--night);color:var(--dim);border:0;padding-bottom:0;overfl
   .anim .pin{align-items:start;padding-top:88px}
   .after{grid-template-columns:minmax(0,1fr) auto;gap:20px;align-content:start}.after .copy{grid-column:1/-1}.after .tally{grid-row:2}.after .phone{grid-column:2;grid-row:2}
   .anim .after{padding-top:24px}
-  .phone{height:min(46svh,420px);padding:6px;border-radius:30px}.screen{border-radius:25px}.screen>b{padding:14px 12px 9px;font-size:13px}.screen p{font-size:12px;margin:10px 8px 0 16px;padding:9px}.screen p:nth-of-type(even){margin:8px 16px 0 8px}
+  .phone{height:clamp(150px,100svh - 450px,min(46svh,420px));padding:6px;border-radius:30px}.screen{border-radius:25px}.screen>b{padding:14px 12px 9px;font-size:13px}.screen p{font-size:12px;margin:10px 8px 0 16px;padding:9px}.screen p:nth-of-type(even){margin:8px 16px 0 8px}
   .anim .log{height:min(42svh,400px)}.log{font-size:15px;padding:14px;gap:7px}
   .steps{grid-template-columns:1fr 1fr;font-size:15px;gap:6px 12px}.steps li{gap:8px}.steps li:before{font-size:19px;width:auto}
   .roll{height:270px}.receipt{font-size:15px;line-height:1.65;padding-top:20px}.receipt hr{margin:7px 0}
@@ -523,7 +534,7 @@ footer{background:var(--night);color:var(--dim);border:0;padding-bottom:0;overfl
       <span class="brand-mark" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12L15 12h7"/></svg>
       </span>
-      <span><b>Supreme Diagnostics</b><small>Raniganj · Open 24 hours</small></span>
+      <span><b>Supreme Diagnostics</b><small class="tagline">Quality with Affordability</small></span>
     </a>
     <div class="nav-links" id="navLinks">
       <a href="#tests">Book a test</a><a href="#packages">Packages</a><a href="#booking" id="navHome">Home collection</a><a href="#doctor">Doctors</a><a href="#reports">Reports</a><a href="#visit">Contact</a>
@@ -600,7 +611,7 @@ footer{background:var(--night);color:var(--dim);border:0;padding-bottom:0;overfl
       <div class="paper" style="--x:-28;--y:28;--r:9;--mx:20;--my:30;--z:6"><em>Ask: how many hours without food?</em></div>
     </div>
     <div class="wrap after"><div class="copy"><p class="when"><b>6:10 am</b> <span>One message</span></p><h2>Put them on one list.</h2><p class="sub">Add your tests here and send them on WhatsApp. The list tells you if you need to fast.</p><a class="btn btn-warm" href="#tests">Choose your tests</a></div>
-      <div class="phone" aria-hidden="true"><div class="screen"><b>Supreme Diagnostics</b><p><span>I want to book a test.</span><span>• CBC</span><span>• Lipid Profile</span><span>• TSH</span></p><p><span>Sure. Home or centre?</span></p><p><span>Home, tomorrow morning.</span></p><p><span>Fine. Please fast for 10–12 hours. Water is okay.</span></p></div></div>
+      <div class="phone" aria-hidden="true"><div class="screen"><b>Supreme Diagnostics<small class="tagline">Quality with Affordability</small></b><p><span>I want to book a test.</span><span>• CBC</span><span>• Lipid Profile</span><span>• TSH</span></p><p><span>Sure. Home or centre?</span></p><p><span>Home, tomorrow morning.</span></p><p><span>Fine. Please fast for 10–12 hours. Water is okay.</span></p></div></div>
       <p class="tally"><b id="tally">27</b><span>tests you can add</span></p></div>
   </div></section>
 
@@ -719,7 +730,7 @@ footer{background:var(--night);color:var(--dim);border:0;padding-bottom:0;overfl
   <section class="scene story talk" id="how" style="--len:320" data-time="8:00 am" aria-labelledby="how-h"><div class="pin"><div class="wrap duo">
     <div class="copy"><p class="when"><b>8:00 am</b> <span>How it works</span></p><h2 id="how-h">It starts with a message.</h2><p class="sub">Send your tests on WhatsApp, or simply call +91 70743 80662.</p>
       <ol class="steps"><li>Send your tests</li><li>We confirm time and price</li><li>Give your sample</li><li>Get your report</li></ol></div>
-    <div class="chat"><p class="bar"><b>Supreme Diagnostics</b><span>Example chat</span></p><div class="log">
+    <div class="chat"><p class="bar"><b>Supreme Diagnostics<small class="tagline">Quality with Affordability</small></b><span>Example chat</span></p><div class="log">
       <p class="me">I want to book a CBC and a lipid profile.</p><p>Sure. At home or at the centre?</p><p class="me">At home, please.</p>
       <div class="slip"><small>Your booking</small><b>Tomorrow, 7–10 AM</b><small>10–12 hours without food. Water is fine.</small><small>We tell you the total price here.</small></div>
       <p class="me">That works.</p><p>Sample collected. Thank you.</p><p class="ready">Your report is ready.</p></div></div>
@@ -749,7 +760,7 @@ footer{background:var(--night);color:var(--dim);border:0;padding-bottom:0;overfl
   <section class="scene story printing" style="--len:240;margin-top:var(--space-16)" data-time="7:30 pm" aria-labelledby="print-h"><div class="pin">
     <svg class="pulse" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M0 160H240l24-26 24 26h44l20-120 34 220 26-100h70l26-34 28 34H760l24-26 24 26h44l20-120 34 220 26-100h70l26-34 28 34h388"/></svg>
     <div class="wrap duo"><div class="copy"><p class="when"><b>7:30 pm</b> <span>On your phone</span></p><h2 id="print-h">Most reports, the same day.</h2><p class="sub">Most routine blood tests are reported the same day. A few vitamin tests can take 1–2 days.</p><a class="btn btn-warm" href="#reports">Ask for my report</a></div>
-    <div class="printer" aria-hidden="true"><i></i><div class="roll"><div class="receipt"><b>Supreme Diagnostics</b><small>Example slip</small><hr><p>CBC <span>Ready</span></p><p>Lipid Profile <span>Ready</span></p><p>TSH <span>Ready</span></p><hr><small>Sent on WhatsApp</small></div></div></div></div>
+    <div class="printer" aria-hidden="true"><i></i><div class="roll"><div class="receipt"><b>Supreme Diagnostics</b><small class="tagline">Quality with Affordability</small><small>Example slip</small><hr><p>CBC <span>Ready</span></p><p>Lipid Profile <span>Ready</span></p><p>TSH <span>Ready</span></p><hr><small>Sent on WhatsApp</small></div></div></div></div>
   </div></section>
 
 
@@ -841,7 +852,7 @@ footer{background:var(--night);color:var(--dim);border:0;padding-bottom:0;overfl
       </div>
       <div class="visit-grid">
         <div class="visit-card">
-          <h3>Supreme Diagnostics</h3>
+          <h3>Supreme Diagnostics<small class="tagline">Quality with Affordability</small></h3>
           <p class="visit-doctor">Dr. Soumyee Banerjee</p>
           <p class="visit-doctor">Dr. Dibyendu Das — Mon–Fri, 11 AM–5 PM</p>
           <address>
@@ -869,7 +880,8 @@ footer{background:var(--night);color:var(--dim);border:0;padding-bottom:0;overfl
 
 <footer>
   <div class="wrap foot">
-    <p><b style="color:var(--text)">Supreme Diagnostics</b> · Dr. Soumyee Banerjee &amp; Dr. Dibyendu Das · Raniganj, West Bengal · <a href="tel:+917074380662">+91 70743 80662</a> · <a href="tel:+918967331008">+91 89673 31008</a></p>
+    <p class="foot-name"><b>Supreme Diagnostics</b><small class="tagline">Quality with Affordability</small></p>
+    <p>Dr. Soumyee Banerjee &amp; Dr. Dibyendu Das · Raniganj, West Bengal · <a href="tel:+917074380662">+91 70743 80662</a> · <a href="tel:+918967331008">+91 89673 31008</a></p>
     <p>Website by Ledgerline</p>
   </div>
   <p class="word" aria-hidden="true">supreme</p>
@@ -937,7 +949,6 @@ var activeCat="All", query="";
 var lang="en";
 function bn(){return lang==="bn"}
 var TEXT_BN={
-"Raniganj · Open 24 hours":"রানীগঞ্জ · ২৪ ঘণ্টা খোলা",
 "Tests":"টেস্ট","Packages":"প্যাকেজ","How it works":"কীভাবে কাজ করে","Doctor":"ডাক্তার",
 "FAQ":"সাধারণ জিজ্ঞাসা","Visit us":"আসুন","Call now":"এখনই কল করুন",
 "Open 24 hours · Raniganj, Paschim Bardhaman":"২৪ ঘণ্টা খোলা · রানীগঞ্জ, পশ্চিম বর্ধমান",
@@ -1013,7 +1024,7 @@ var TEXT_BN={
 "Monday – Sunday":"সোমবার – রবিবার","Home collection":"বাড়ি থেকে সংগ্রহ",
 "Reports":"রিপোর্ট","On WhatsApp":"WhatsApp-এ",
 "For fasting tests, morning slots fill first — booking the evening before helps us plan your collection.":"খালি পেটের টেস্টের জন্য সকালের স্লট আগে ভরে যায় — আগের সন্ধ্যায় বুক করলে সংগ্রহের পরিকল্পনা সহজ হয়।",
-"· Dr. Soumyee Banerjee & Dr. Dibyendu Das · Raniganj, West Bengal ·":"· ডা. সৌময়ী ব্যানার্জী ও ডা. দিব্যেন্দু দাস · রানীগঞ্জ, পশ্চিমবঙ্গ ·",
+"Dr. Soumyee Banerjee & Dr. Dibyendu Das · Raniganj, West Bengal ·":"ডা. সৌময়ী ব্যানার্জী ও ডা. দিব্যেন্দু দাস · রানীগঞ্জ, পশ্চিমবঙ্গ ·",
 "Website by Ledgerline":"Ledgerline-এর তৈরি ওয়েবসাইট","Booking":"বুকিং",
 "What do you want checked?":"কী পরীক্ষা করাতে চান?",
 "Tap one to see the tests we do for it.":"একটিতে ট্যাপ করলে সংশ্লিষ্ট টেস্টগুলো দেখতে পাবেন।",
@@ -1114,7 +1125,7 @@ function applyStatic(){
     x.el.setAttribute(x.attr,bn()?(ATTR_BN[x.en]||x.en):x.en);
   });
   document.documentElement.lang=bn()?"bn":"en";
-  document.title=bn()?"সুপ্রিম ডায়াগনস্টিকস — রানীগঞ্জ | ২৪ ঘণ্টা খোলা":"Supreme Diagnostics — Raniganj | Open 24 Hours";
+  document.title=bn()?"সুপ্রিম ডায়াগনস্টিকস — Quality with Affordability | রানীগঞ্জ":"Supreme Diagnostics — Quality with Affordability | Raniganj";
   document.getElementById("langEn").setAttribute("aria-pressed",bn()?"false":"true");
   document.getElementById("langBn").setAttribute("aria-pressed",bn()?"true":"false");
 }
@@ -1336,8 +1347,8 @@ function renderSelected(){
   $("trayPrep").textContent=pr.fast?L("Fasting: "+pr.fast+" hours",pr.fast+" ঘণ্টা খালি পেটে"):L("In your booking","আপনার বুকিংয়ে");
   paintTray();
 }
-var bookingSeen=false;
-function paintTray(){var show=selected.length>0&&!bookingSeen;$("tray").hidden=!show;document.body.classList.toggle("has-tray",show)}
+var bookingSeen=false,refit=function(){};
+function paintTray(){var show=selected.length>0&&!bookingSeen;if($("tray").hidden!==show)return;$("tray").hidden=!show;document.body.classList.toggle("has-tray",show);refit()}
 if("IntersectionObserver" in window)new IntersectionObserver(function(es){bookingSeen=es[es.length-1].isIntersecting;paintTray()},{rootMargin:"0px 0px -25% 0px"}).observe($("booking"));
 
 /* FAQ accordion */
@@ -1498,31 +1509,52 @@ function setClock(h){
   var clamp=function(v){return Math.min(1,Math.max(0,v))};
   var shell=document.querySelector(".nav-shell"),motion=document.documentElement.classList.contains("anim"),busy=false;
   var log=q(".log > *"),steps=q(".steps li"),stepAt=[0,0,0,1,1,2,3],after=document.querySelector(".after");
-  var jobs={
+  var said=-1,jobs={
     pile:function(p,el){el.dataset.time=p>.62?"6:10 am":"6:05 am";after.classList.toggle("up",p>.6);$("tally").textContent=Math.round(clamp((p-.7)/.18)*TESTS.length)},
-    talk:function(p){var n=1+Math.floor(clamp(p/.86)*(log.length-1));log.forEach(function(e,i){e.classList.toggle("on",i<n)});steps.forEach(function(e,i){e.classList.toggle("on",i<=stepAt[n-1])})},
+    talk:function(p){
+      var n=1+Math.floor(clamp(p/.86)*(log.length-1));if(n===said)return;
+      /* Earlier messages glide to their new place instead of jumping */
+      var old=log.slice(0,Math.min(n,Math.max(said,0))),from=old.map(function(e){return e.getBoundingClientRect().top});said=n;
+      log.forEach(function(e,i){e.classList.toggle("on",i<n)});
+      var to=old.map(function(e){return e.getBoundingClientRect().top});
+      old.forEach(function(e,i){if(e.animate&&from[i]!==to[i])e.animate([{transform:"translateY("+(from[i]-to[i])+"px)"},{transform:"none"}],{duration:420,easing:"cubic-bezier(.23,1,.32,1)"})});steps.forEach(function(e,i){e.classList.toggle("on",i<=stepAt[n-1])})},
     daylight:function(p,el){var k=clamp((p-.12)/.72),h=9+Math.round(k*20)/2;$("dnRange").value=100-k*100;setPhoto(100-k*100);setClock(h);el.dataset.time=(Math.floor(h)%12||12)+":"+(h%1?"30":"00")+(h<12?" am":" pm")}
   };
   var scenes=motion?q(".scene").map(function(el){return {el:el,job:jobs[Object.keys(jobs).filter(function(k){return el.classList.contains(k)})[0]],p:-1}}):[];
   var lines=q(".own dl div"),stops=q("[data-time]"),rail=document.querySelector(".rail"),ticks=q(".rail li"),bar=document.querySelector(".action-bar"),label="";
   /* Content taller than the screen slides up during its scene instead of being cut off */
-  function fit(){var under=bar.offsetHeight?bar.offsetHeight+24:16;scenes.forEach(function(s){var w=s.el.querySelector(".pin > .duo");if(w)w.style.setProperty("--over",Math.max(0,w.offsetTop+w.offsetHeight+under-w.parentNode.clientHeight))})}
-  function frame(){
+  function fit(){
+    var tray=$("tray"),under=(bar.offsetHeight?bar.offsetHeight+24:16)+(bar.offsetHeight&&!tray.hidden?tray.offsetHeight+8:0);
+    var over=scenes.map(function(s){var w=s.el.querySelector(".pin > .duo");s.pin=s.el.querySelector(".pin").clientHeight;return w?Math.max(0,w.offsetTop+w.offsetHeight+under-s.pin):0});
+    scenes.forEach(function(s,i){s.el.style.setProperty("--over",over[i])});
+  }
+  refit=fit;
+  var last=0,wide=matchMedia("(min-width:1440px)");
+  function frame(now){
     busy=false;var more=false,h=innerHeight;shell.classList.toggle("on",scrollY>20);
     if(!motion)return;
-    scenes.forEach(function(s){
-      var r=s.el.getBoundingClientRect(),to=clamp(-r.top/(r.height-h)),was=s.p;
-      if(r.bottom<-h||r.top>h*2||s.p<0||Math.abs(to-s.p)<.0004)s.p=to;else{s.p+=(to-s.p)*.16;more=true}
+    /* Same speed on 60 Hz and 120 Hz screens */
+    var dt=Math.min(50,last?now-last:16.7),ease=1-Math.exp(-dt/90);
+    /* Read every position first, then write, so the page is laid out once per frame */
+    var at=scenes.map(function(s){return s.el.getBoundingClientRect()});
+    var lit=lines.map(function(l){var r=l.getBoundingClientRect();return r.top<h*.68&&r.bottom>h*.2});
+    var spot=wide.matches?stops.filter(function(s){var r=s.getBoundingClientRect();return r.top<h*.5&&r.bottom>h*.5})[0]:null;
+    scenes.forEach(function(s,i){
+      /* The pin's own height stays the same when a phone hides its address bar; innerHeight does not */
+      var r=at[i],to=clamp(-r.top/(r.height-s.pin)),was=s.p,near=r.bottom>-h&&r.top<h*2;
+      if(near!==s.near){s.near=near;s.el.classList.toggle("near",near)}
+      if(!near||s.p<0||Math.abs(to-s.p)<.0004)s.p=to;else{s.p+=(to-s.p)*ease;more=true}
       if(s.p===was)return;
       s.el.style.setProperty("--p",s.p.toFixed(4));if(s.job)s.job(s.p,s.el);
     });
-    lines.forEach(function(l){var r=l.getBoundingClientRect();l.classList.toggle("on",r.top<h*.68&&r.bottom>h*.2)});
+    lines.forEach(function(l,i){l.classList.toggle("on",lit[i])});
     /* The clock shows only while a story scene fills the middle of the screen */
-    var at=stops.filter(function(s){var r=s.getBoundingClientRect();return r.top<h*.5&&r.bottom>h*.5})[0],t=at?at.dataset.time:"";
+    var t=spot?spot.dataset.time:"";
     if(t!==label){
       label=t;rail.classList.toggle("on",!!t);
       if(t){var m=t.match(/^(\d+):(\d+) (am|pm)$/),hr=m[1]%12+(m[3]==="pm"?12:0)+m[2]/60;$("railT").textContent=m[1]+":"+m[2];$("railS").textContent=m[3];ticks.forEach(function(e,i){e.classList.toggle("on",i===Math.floor(hr))})}
     }
+    last=more?now:0;
     if(more)wake();
   }
   function wake(){if(!busy){busy=true;requestAnimationFrame(frame)}}
