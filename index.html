@@ -703,8 +703,18 @@ footer{background:var(--night);color:var(--dim);border:0;padding-bottom:0;overfl
     </div>
   </section>
 
+  <!-- Scene: example chat -->
+  <section class="scene story talk" id="how" style="--len:320;margin-top:var(--space-16)" data-time="8:00 am" aria-labelledby="how-h"><div class="pin"><div class="wrap duo">
+    <div class="copy"><p class="when"><b>8:00 am</b> <span>How it works</span></p><h2 id="how-h">It starts with a message.</h2><p class="sub">Send your tests on WhatsApp, or simply call +91 70743 80662.</p>
+      <ol class="steps"><li>Send your tests</li><li>We confirm time and price</li><li>Give your sample</li><li>Get your report</li></ol></div>
+    <div class="chat"><p class="bar"><b>Supreme Diagnostics<small class="tagline">Quality with Affordability</small></b><span>Example chat</span></p><div class="log">
+      <p class="me">I want to book a CBC and a lipid profile.</p><p>Sure. At home or at the centre?</p><p class="me">At home, please.</p>
+      <div class="slip"><small>Your booking</small><b>Tomorrow, 7–10 AM</b><small>10–12 hours without food. Water is fine.</small><small>We tell you the total price here.</small></div>
+      <p class="me">That works.</p><p>Sample collected. Thank you.</p><p class="ready">Your report is ready.</p></div></div>
+  </div></div></section>
+
   <!-- Scene: Dr. Das's board prints -->
-  <section class="scene story printing" id="doctor" style="--len:240;margin-top:var(--space-16)" aria-labelledby="doctor-h"><div class="pin">
+  <section class="scene story printing" id="doctor" style="--len:240" aria-labelledby="doctor-h"><div class="pin">
     <svg class="pulse" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M0 160H240l24-26 24 26h44l20-120 34 220 26-100h70l26-34 28 34H760l24-26 24 26h44l20-120 34 220 26-100h70l26-34 28 34h388"/></svg>
     <div class="wrap duo">
     <div class="copy"><h2 id="doctor-h">Dr. Dibyendu Das</h2><p class="sub">Physician – Cardiologist<br>Mon – Friday, 11 AM to 5 PM</p>
@@ -750,6 +760,16 @@ footer{background:var(--night);color:var(--dim);border:0;padding-bottom:0;overfl
         <button class="btn btn-warm" type="submit">Ask for my report on WhatsApp</button>
         <p class="book-note">Opens WhatsApp with your message ready to send. For an urgent report, call <a href="tel:+917074380662">+91 70743 80662</a>.</p>
       </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-h">Common questions</h2>
+      </div>
+      <div class="faq-list" id="faqList"></div>
     </div>
   </section>
 
@@ -840,6 +860,14 @@ var PACKAGES=[
  {n:"Diabetes Care",nb:"ডায়াবেটিস কেয়ার",tag:"Diabetes screening",tagb:"ডায়াবেটিস স্ক্রিনিং",f:"For people with diabetes or high sugar risk.",fb:"যাঁদের ডায়াবেটিস আছে বা সুগারের ঝুঁকি বেশি, তাঁদের জন্য।",items:["Fasting Blood Sugar (FBS)","Post-Prandial Blood Sugar (PPBS)","HbA1c (3-month sugar average)","Lipid Profile (Cholesterol)","Kidney Function Test (KFT)","Urine Routine & Microscopy"],featured:true},
  {n:"Full Body Checkup",nb:"ফুল বডি চেকআপ",tag:"Complete picture",tagb:"সম্পূর্ণ ছবি",f:"Our widest routine screening in one visit.",fb:"একবারেই আমাদের সবচেয়ে বিস্তৃত রুটিন স্ক্রিনিং।",items:["Complete Blood Count (CBC)","HbA1c (3-month sugar average)","Thyroid Profile (T3, T4, TSH)","Lipid Profile (Cholesterol)","Liver Function Test (LFT)","Kidney Function Test (KFT)","Vitamin D (25-OH)","Vitamin B12","Urine Routine & Microscopy","ECG"]}
 ];
+var FAQS=[
+ {q:"Do I need to fast before my test?",qb:"টেস্টের আগে কি খালি পেটে থাকতে হবে?",ab:"কিছু টেস্টে খালি পেটে থাকা দরকার — ফাস্টিং ব্লাড সুগারের জন্য 8–10 ঘণ্টা এবং লিপিড প্রোফাইলের জন্য 10–12 ঘণ্টা খাবার ছাড়া থাকতে হয় (জল খাওয়া চলবে)। যেখানে প্রযোজ্য, উপরে প্রতিটি টেস্টে তা উল্লেখ আছে। নিশ্চিত না হলে আপনার স্লটের আগে WhatsApp-এ জিজ্ঞেস করুন।",a:"Some tests need fasting — fasting blood sugar needs 8–10 hours and lipid profile 10–12 hours without food (water is fine). Each test above mentions fasting where it applies. If you are unsure, ask us on WhatsApp before your slot."},
+ {q:"How does home sample collection work?",qb:"বাড়ি থেকে নমুনা সংগ্রহ কীভাবে হয়?",ab:"আপনার টেস্ট যোগ করুন, “বাড়ি থেকে নমুনা সংগ্রহ” টিক দিন, এবং ঠিকানাসহ WhatsApp-এ বুকিং পাঠান। আমরা সময় নিশ্চিত করে রানীগঞ্জ এলাকায় আপনার বাড়ি থেকে নমুনা সংগ্রহ করব এবং রিপোর্ট আপনার ফোনে পাঠাব।",a:"Add your tests, tick “Home sample collection”, and send the booking on WhatsApp with your address. We confirm a time, collect the sample at your home in the Raniganj area, and send the report to your phone."},
+ {q:"How soon will I get my report?",qb:"রিপোর্ট কত তাড়াতাড়ি পাব?",ab:"বেশিরভাগ রুটিন রক্ত পরীক্ষার রিপোর্ট একই দিনে হয়। কিছু ভিটামিন টেস্টে 1–2 দিন লাগতে পারে। বুকিং গৃহীত হলে প্রত্যাশিত রিপোর্টের সময় জানিয়ে দিই, এবং রিপোর্ট WhatsApp-এ আসে।",a:"Most routine blood tests are reported the same day. A few vitamin tests can take 1–2 days. We confirm the expected report time when your booking is accepted, and the report arrives on WhatsApp."},
+ {q:"How do I pay?",qb:"পেমেন্ট কীভাবে করব?",ab:"সংগ্রহের আগে কল বা WhatsApp-এ মোট দাম নিশ্চিত করে জানাই। বুকিংয়ের সময় পেমেন্টের উপায় জানানো হয় — UPI বা নগদ পছন্দ হলে জিজ্ঞেস করুন।",a:"We confirm the total price on call or WhatsApp before collection. Payment options are shared at booking — please ask if you prefer UPI or cash."},
+ {q:"I have a doctor's prescription. What should I do?",qb:"আমার কাছে ডাক্তারের প্রেসক্রিপশন আছে। কী করব?",ab:"প্রেসক্রিপশনের ছবি WhatsApp-এ +91 70743 80662 নম্বরে পাঠান, অথবা সেন্টারে নিয়ে আসুন। আপনার ডাক্তার যে টেস্টগুলো বলেছেন, ঠিক সেগুলোই যোগ করব।",a:"Send a photo of the prescription on WhatsApp to +91 70743 80662, or bring it to the centre. We will add exactly the tests your doctor has advised."},
+ {q:"Are you really open at night?",qb:"রাতেও কি সত্যিই খোলা থাকে?",ab:"হ্যাঁ — সেন্টার সোমবার থেকে রবিবার ২৪ ঘণ্টা খোলা বলে তালিকাভুক্ত। রাতে জরুরি প্রয়োজনে প্রথমে +91 70743 80662 নম্বরে কল করুন, আমরা পথ দেখিয়ে দেব।",a:"Yes — the centre is listed open 24 hours, Monday to Sunday. For urgent night-time needs, call +91 70743 80662 first so we can guide you."}
+];
 var CATS=["All","Blood","Diabetes","Thyroid","Heart","Liver/Kidney","Fever/Infection","Vitamin"];
 var selected=[]; /* item names */
 var activeCat="All", query="";
@@ -923,7 +951,27 @@ var TEXT_BN={
  "Mon – Friday": "সোম – শুক্র",
  "11 AM to 5 PM": "সকাল 11টা – বিকেল 5টা",
  "Call +91 98003 01859": "কল করুন +91 98003 01859",
- "Call +91 95632 74544": "কল করুন +91 95632 74544"
+ "Call +91 95632 74544": "কল করুন +91 95632 74544",
+ "8:00 am": "সকাল 8:00",
+ "How it works": "কীভাবে কাজ করে",
+ "It starts with a message.": "একটি মেসেজেই শুরু।",
+ "Send your tests on WhatsApp, or simply call +91 70743 80662.": "WhatsApp-এ আপনার টেস্ট পাঠান, অথবা কল করুন +91 70743 80662।",
+ "Send your tests": "টেস্ট পাঠান",
+ "We confirm time and price": "আমরা সময় ও দাম জানাই",
+ "Give your sample": "নমুনা দিন",
+ "Get your report": "রিপোর্ট পান",
+ "Example chat": "নমুনা চ্যাট",
+ "I want to book a CBC and a lipid profile.": "আমি CBC ও লিপিড প্রোফাইল বুক করতে চাই।",
+ "Sure. At home or at the centre?": "নিশ্চয়ই। বাড়িতে, না সেন্টারে?",
+ "At home, please.": "বাড়িতে, প্লিজ।",
+ "Your booking": "আপনার বুকিং",
+ "Tomorrow, 7–10 AM": "আগামীকাল, সকাল 7–10টা",
+ "10–12 hours without food. Water is fine.": "10–12 ঘণ্টা খাবার ছাড়া। জল খাওয়া চলবে।",
+ "We tell you the total price here.": "মোট দাম এখানেই জানাই।",
+ "That works.": "ঠিক আছে।",
+ "Sample collected. Thank you.": "নমুনা নেওয়া হয়েছে। ধন্যবাদ।",
+ "Your report is ready.": "আপনার রিপোর্ট তৈরি।",
+ "Common questions": "সাধারণ প্রশ্ন"
 };
 var ATTR_BN={
  "Main": "প্রধান",
@@ -1179,6 +1227,28 @@ var bookingSeen=false,refit=function(){};
 function paintTray(){var show=selected.length>0&&!bookingSeen;if($("tray").hidden!==show)return;$("tray").hidden=!show;document.body.classList.toggle("has-tray",show);refit()}
 if("IntersectionObserver" in window)new IntersectionObserver(function(es){bookingSeen=es[es.length-1].isIntersecting;paintTray()},{rootMargin:"0px 0px -25% 0px"}).observe($("booking"));
 
+/* FAQ accordion */
+var faqOpen={};
+function renderFaqs(){
+  $("faqList").innerHTML="";
+  FAQS.forEach(function(f,i){
+  var wrap=document.createElement("div");wrap.className="faq";
+  var btn=document.createElement("button");btn.type="button";
+  btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","faq-a-"+i);
+  btn.innerHTML='<span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  btn.querySelector("span").textContent=bn()?f.qb:f.q;
+  var ans=document.createElement("div");ans.className="ans";ans.id="faq-a-"+i;ans.hidden=!faqOpen[i];
+  btn.setAttribute("aria-expanded",faqOpen[i]?"true":"false");
+  ans.innerHTML="<p></p>";ans.querySelector("p").textContent=bn()?f.ab:f.a;
+  btn.addEventListener("click",function(){
+    var open=btn.getAttribute("aria-expanded")==="true";
+    faqOpen[i]=!open;
+    btn.setAttribute("aria-expanded",open?"false":"true");ans.hidden=open;
+  });
+  wrap.appendChild(btn);wrap.appendChild(ans);$("faqList").appendChild(wrap);
+  });
+}
+
 /* ---- Booking in three steps, then WhatsApp ---- */
 /* The lab runs on India time, whatever the visitor's device says */
 function ist(days){return new Date(Date.now()+19800000+(days||0)*86400000)}
@@ -1295,7 +1365,16 @@ $("dnRange").addEventListener("input",function(){setPhoto(this.value)});
   var q=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
   var clamp=function(v){return Math.min(1,Math.max(0,v))};
   var shell=document.querySelector(".nav-shell"),motion=document.documentElement.classList.contains("anim"),busy=false;
-  var jobs={daylight:function(p){var k=clamp((p-.12)/.72);$("dnRange").value=100-k*100;setPhoto(100-k*100)}};
+  var log=q(".log > *"),steps=q(".steps li"),stepAt=[0,0,0,1,1,2,3],said=-1;
+  var jobs={
+    talk:function(p){
+      var n=1+Math.floor(clamp(p/.86)*(log.length-1));if(n===said)return;
+      /* Earlier messages glide to their new place instead of jumping */
+      var old=log.slice(0,Math.min(n,Math.max(said,0))),from=old.map(function(e){return e.getBoundingClientRect().top});said=n;
+      log.forEach(function(e,i){e.classList.toggle("on",i<n)});
+      var to=old.map(function(e){return e.getBoundingClientRect().top});
+      old.forEach(function(e,i){if(e.animate&&from[i]!==to[i])e.animate([{transform:"translateY("+(from[i]-to[i])+"px)"},{transform:"none"}],{duration:420,easing:"cubic-bezier(.23,1,.32,1)"})});steps.forEach(function(e,i){e.classList.toggle("on",i<=stepAt[n-1])})},
+    daylight:function(p){var k=clamp((p-.12)/.72);$("dnRange").value=100-k*100;setPhoto(100-k*100)}};
   var scenes=motion?q(".scene").map(function(el){return {el:el,job:jobs[Object.keys(jobs).filter(function(k){return el.classList.contains(k)})[0]],p:-1}}):[];
   var bar=document.querySelector(".action-bar");
   /* Content taller than the screen slides up during its scene instead of being cut off */
@@ -1332,7 +1411,7 @@ $("dnRange").addEventListener("input",function(){setPhoto(this.value)});
   fit();wake();
 })();
 
-function renderAll(){renderTests();renderPackages();renderTimes();paintDays();sync()}
+function renderAll(){renderFaqs();renderTests();renderPackages();renderTimes();paintDays();sync()}
 renderAll();
 </script>
 </body>
