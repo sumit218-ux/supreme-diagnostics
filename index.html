@@ -9,7 +9,7 @@
 <title>Supreme Diagnostics — Raniganj | Open 24 Hours</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;
@@ -29,10 +29,10 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.5;
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:17px;line-height:1.5;
   padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(min-width:900px){body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}}
-h1,h2,h3{font-family:"Sora","Hind Siliguri",sans-serif;margin:0;letter-spacing:-.02em}
+h1,h2,h3{font-family:"Sora","Hind Siliguri","Noto Sans Bengali",sans-serif;margin:0;letter-spacing:-.02em}
 p{margin:0}
 a{color:var(--accent-strong)}
 :focus-visible{outline:3px solid var(--warm);outline-offset:2px;border-radius:var(--radius-s)}
@@ -52,7 +52,7 @@ nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:var(--spa
   background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
   border:1px solid var(--border);border-radius:999px;padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);box-shadow:var(--shadow)}
 .brand{display:flex;align-items:center;gap:var(--space-3);text-decoration:none;color:var(--text);min-height:44px;min-width:0;flex:1}
-@media(max-width:599px){.brand b{font-size:15px;white-space:normal}.brand small{font-size:13px}.nav-call{flex:none;width:48px;height:48px;padding:0;white-space:nowrap}.nav-call .call-text{display:none}nav{gap:var(--space-2)}}
+@media(max-width:599px){.brand b{font-size:14px;white-space:normal}.brand small{font-size:12px}.nav-call{flex:none;width:48px;height:48px;padding:0;white-space:nowrap}.nav-call .call-text{display:none}nav{gap:var(--space-2)}}
 .brand-mark{flex:none;width:40px;height:40px;border-radius:999px;background:var(--accent);display:grid;place-items:center;color:var(--accent-on)}
 .brand b{font-family:"Sora",sans-serif;font-size:17px;line-height:1.2;display:block;white-space:nowrap}
 .brand small{font-size:13px;color:var(--text-muted);display:block;line-height:1.3}
@@ -60,8 +60,12 @@ nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:var(--spa
 .nav-links a{color:var(--text);text-decoration:none;font-size:15px;font-weight:600;padding:var(--space-3) var(--space-4);border-radius:999px;min-height:44px;display:inline-flex;align-items:center;transition:background .18s ease-out}
 .nav-links a:hover{background:var(--accent-soft)}
 @media(min-width:900px){.nav-links{display:flex}}
-.nav-call{margin-left:auto}
-@media(min-width:900px){.nav-call{margin-left:0}}
+.lang-toggle{display:flex;flex:none;gap:2px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:2px;margin-left:auto}
+.lang-toggle button{min-width:44px;min-height:44px;padding:var(--space-2) var(--space-3);border:0;border-radius:999px;background:transparent;color:var(--text);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .16s ease-out,color .16s ease-out}
+.lang-toggle button[aria-pressed="true"]{background:var(--accent);color:var(--accent-on)}
+@media(max-width:599px){.brand-mark{display:none}.brand{padding-right:var(--space-2)}.lang-toggle button{padding:var(--space-2) 4px;font-size:14px}}
+.nav-call{margin-left:0}
+
 
 /* Buttons — one radius (pill) site-wide, 44px+ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:48px;
@@ -270,6 +274,10 @@ footer{border-top:1px solid var(--border);padding:var(--space-10) 0 var(--space-
     <div class="nav-links">
       <a href="#tests">Tests</a><a href="#packages">Packages</a><a href="#how">How it works</a><a href="#doctor">Doctor</a><a href="#faq">FAQ</a><a href="#visit">Visit us</a>
     </div>
+    <div class="lang-toggle" role="group" aria-label="Language / ভাষা">
+      <button type="button" id="langEn" aria-pressed="true">EN</button>
+      <button type="button" id="langBn" aria-pressed="false" lang="bn">বাংলা</button>
+    </div>
     <a class="btn btn-primary btn-sm nav-call" href="tel:+917074380662" aria-label="Call Supreme Diagnostics">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
       <span class="call-text">Call now</span>
@@ -369,11 +377,11 @@ footer{border-top:1px solid var(--border);padding:var(--space-10) 0 var(--space-
             <div class="field">
               <label for="time">Preferred time</label>
               <select id="time">
-                <option>Morning (7–10 AM)</option>
-                <option>Late morning (10 AM–1 PM)</option>
-                <option>Afternoon (1–5 PM)</option>
-                <option>Evening (5–9 PM)</option>
-                <option>As soon as possible</option>
+                <option value="Morning (7–10 AM)">Morning (7–10 AM)</option>
+                <option value="Late morning (10 AM–1 PM)">Late morning (10 AM–1 PM)</option>
+                <option value="Afternoon (1–5 PM)">Afternoon (1–5 PM)</option>
+                <option value="Evening (5–9 PM)">Evening (5–9 PM)</option>
+                <option value="As soon as possible">As soon as possible</option>
               </select>
             </div>
           </div>
@@ -540,39 +548,184 @@ var TESTS=[
  {n:"Calcium",c:"Vitamin",s:"Blood",r:"Same day",k:"calcium bone"}
 ];
 var PACKAGES=[
- {n:"Basic Health Check",tag:"Everyday screening",f:"A simple yearly check for adults.",items:["Complete Blood Count (CBC)","Fasting Blood Sugar","Lipid Profile (Cholesterol)","Liver Function Test (LFT)","Kidney Function Test (KFT)","Urine Routine & Microscopy"]},
- {n:"Diabetes Care",tag:"Diabetes screening",f:"For people with diabetes or high sugar risk.",items:["Fasting Blood Sugar (FBS)","Post-Prandial Blood Sugar (PPBS)","HbA1c (3-month sugar average)","Lipid Profile (Cholesterol)","Kidney Function Test (KFT)","Urine Routine & Microscopy"],featured:true},
- {n:"Full Body Checkup",tag:"Complete picture",f:"Our widest routine screening in one visit.",items:["Complete Blood Count (CBC)","HbA1c (3-month sugar average)","Thyroid Profile (T3, T4, TSH)","Lipid Profile (Cholesterol)","Liver Function Test (LFT)","Kidney Function Test (KFT)","Vitamin D (25-OH)","Vitamin B12","Urine Routine & Microscopy","ECG"]}
+ {n:"Basic Health Check",nb:"বেসিক হেলথ চেক",tag:"Everyday screening",tagb:"নিয়মিত স্ক্রিনিং",f:"A simple yearly check for adults.",fb:"প্রাপ্তবয়স্কদের জন্য সহজ বার্ষিক পরীক্ষা।",items:["Complete Blood Count (CBC)","Fasting Blood Sugar","Lipid Profile (Cholesterol)","Liver Function Test (LFT)","Kidney Function Test (KFT)","Urine Routine & Microscopy"]},
+ {n:"Diabetes Care",nb:"ডায়াবেটিস কেয়ার",tag:"Diabetes screening",tagb:"ডায়াবেটিস স্ক্রিনিং",f:"For people with diabetes or high sugar risk.",fb:"যাঁদের ডায়াবেটিস আছে বা সুগারের ঝুঁকি বেশি, তাঁদের জন্য।",items:["Fasting Blood Sugar (FBS)","Post-Prandial Blood Sugar (PPBS)","HbA1c (3-month sugar average)","Lipid Profile (Cholesterol)","Kidney Function Test (KFT)","Urine Routine & Microscopy"],featured:true},
+ {n:"Full Body Checkup",nb:"ফুল বডি চেকআপ",tag:"Complete picture",tagb:"সম্পূর্ণ ছবি",f:"Our widest routine screening in one visit.",fb:"একবারেই আমাদের সবচেয়ে বিস্তৃত রুটিন স্ক্রিনিং।",items:["Complete Blood Count (CBC)","HbA1c (3-month sugar average)","Thyroid Profile (T3, T4, TSH)","Lipid Profile (Cholesterol)","Liver Function Test (LFT)","Kidney Function Test (KFT)","Vitamin D (25-OH)","Vitamin B12","Urine Routine & Microscopy","ECG"]}
 ];
 var FAQS=[
- {q:"Do I need to fast before my test?",a:"Some tests need fasting — fasting blood sugar needs 8–10 hours and lipid profile 10–12 hours without food (water is fine). Each test above mentions fasting where it applies. If you are unsure, ask us on WhatsApp before your slot."},
- {q:"How does home sample collection work?",a:"Add your tests, tick “Home sample collection”, and send the booking on WhatsApp with your address. We confirm a time, collect the sample at your home in the Raniganj area, and send the report to your phone."},
- {q:"How soon will I get my report?",a:"Most routine blood tests are reported the same day. A few vitamin tests can take 1–2 days. We confirm the expected report time when your booking is accepted, and the report arrives on WhatsApp."},
- {q:"How do I pay?",a:"We confirm the total price on call or WhatsApp before collection. Payment options are shared at booking — please ask if you prefer UPI or cash."},
- {q:"I have a doctor's prescription. What should I do?",a:"Send a photo of the prescription on WhatsApp to +91 70743 80662, or bring it to the centre. We will add exactly the tests your doctor has advised."},
- {q:"Are you really open at night?",a:"Yes — the centre is listed open 24 hours, Monday to Sunday. For urgent night-time needs, call +91 70743 80662 first so we can guide you."}
+ {q:"Do I need to fast before my test?",qb:"টেস্টের আগে কি খালি পেটে থাকতে হবে?",ab:"কিছু টেস্টে খালি পেটে থাকা দরকার — ফাস্টিং ব্লাড সুগারের জন্য 8–10 ঘণ্টা এবং লিপিড প্রোফাইলের জন্য 10–12 ঘণ্টা খাবার ছাড়া থাকতে হয় (জল খাওয়া চলবে)। যেখানে প্রযোজ্য, উপরে প্রতিটি টেস্টে তা উল্লেখ আছে। নিশ্চিত না হলে আপনার স্লটের আগে WhatsApp-এ জিজ্ঞেস করুন।",a:"Some tests need fasting — fasting blood sugar needs 8–10 hours and lipid profile 10–12 hours without food (water is fine). Each test above mentions fasting where it applies. If you are unsure, ask us on WhatsApp before your slot."},
+ {q:"How does home sample collection work?",qb:"বাড়ি থেকে নমুনা সংগ্রহ কীভাবে হয়?",ab:"আপনার টেস্ট যোগ করুন, “বাড়ি থেকে নমুনা সংগ্রহ” টিক দিন, এবং ঠিকানাসহ WhatsApp-এ বুকিং পাঠান। আমরা সময় নিশ্চিত করে রানীগঞ্জ এলাকায় আপনার বাড়ি থেকে নমুনা সংগ্রহ করব এবং রিপোর্ট আপনার ফোনে পাঠাব।",a:"Add your tests, tick “Home sample collection”, and send the booking on WhatsApp with your address. We confirm a time, collect the sample at your home in the Raniganj area, and send the report to your phone."},
+ {q:"How soon will I get my report?",qb:"রিপোর্ট কত তাড়াতাড়ি পাব?",ab:"বেশিরভাগ রুটিন রক্ত পরীক্ষার রিপোর্ট একই দিনে হয়। কিছু ভিটামিন টেস্টে 1–2 দিন লাগতে পারে। বুকিং গৃহীত হলে প্রত্যাশিত রিপোর্টের সময় জানিয়ে দিই, এবং রিপোর্ট WhatsApp-এ আসে।",a:"Most routine blood tests are reported the same day. A few vitamin tests can take 1–2 days. We confirm the expected report time when your booking is accepted, and the report arrives on WhatsApp."},
+ {q:"How do I pay?",qb:"পেমেন্ট কীভাবে করব?",ab:"সংগ্রহের আগে কল বা WhatsApp-এ মোট দাম নিশ্চিত করে জানাই। বুকিংয়ের সময় পেমেন্টের উপায় জানানো হয় — UPI বা নগদ পছন্দ হলে জিজ্ঞেস করুন।",a:"We confirm the total price on call or WhatsApp before collection. Payment options are shared at booking — please ask if you prefer UPI or cash."},
+ {q:"I have a doctor's prescription. What should I do?",qb:"আমার কাছে ডাক্তারের প্রেসক্রিপশন আছে। কী করব?",ab:"প্রেসক্রিপশনের ছবি WhatsApp-এ +91 70743 80662 নম্বরে পাঠান, অথবা সেন্টারে নিয়ে আসুন। আপনার ডাক্তার যে টেস্টগুলো বলেছেন, ঠিক সেগুলোই যোগ করব।",a:"Send a photo of the prescription on WhatsApp to +91 70743 80662, or bring it to the centre. We will add exactly the tests your doctor has advised."},
+ {q:"Are you really open at night?",qb:"রাতেও কি সত্যিই খোলা থাকে?",ab:"হ্যাঁ — সেন্টার সোমবার থেকে রবিবার ২৪ ঘণ্টা খোলা বলে তালিকাভুক্ত। রাতে জরুরি প্রয়োজনে প্রথমে +91 70743 80662 নম্বরে কল করুন, আমরা পথ দেখিয়ে দেব।",a:"Yes — the centre is listed open 24 hours, Monday to Sunday. For urgent night-time needs, call +91 70743 80662 first so we can guide you."}
 ];
 var CATS=["All","Blood","Diabetes","Thyroid","Heart","Liver/Kidney","Fever/Infection","Vitamin"];
 var selected=[]; /* {name, sub} */
 var activeCat="All", query="";
+
+/* ---- Language: English / বাংলা (in-memory choice) ---- */
+var lang="en";
+function bn(){return lang==="bn"}
+var TEXT_BN={
+"Raniganj · Open 24 hours":"রানীগঞ্জ · ২৪ ঘণ্টা খোলা",
+"Tests":"টেস্ট","Packages":"প্যাকেজ","How it works":"কীভাবে কাজ করে","Doctor":"ডাক্তার",
+"FAQ":"সাধারণ জিজ্ঞাসা","Visit us":"আসুন","Call now":"এখনই কল করুন",
+"Open 24 hours · Raniganj, Paschim Bardhaman":"২৪ ঘণ্টা খোলা · রানীগঞ্জ, পশ্চিম বর্ধমান",
+"Accurate tests.":"সঠিক টেস্ট।","Clear reports.":"পরিষ্কার রিপোর্ট।","Any hour.":"যেকোনো সময়।",
+"Blood tests and health checkups at Doctor's Colony, Rambagan — with home sample collection and reports on WhatsApp.":"ডক্টরস কলোনি, রামবাগানে রক্ত পরীক্ষা ও হেলথ চেকআপ — বাড়ি থেকে নমুনা সংগ্রহ এবং WhatsApp-এ রিপোর্ট।",
+"Call +91 70743 80662":"কল করুন +91 70743 80662","Call +91 89673 31008":"কল করুন +91 89673 31008",
+"Book on WhatsApp":"WhatsApp-এ বুক করুন",
+"Dr. Soumyee Banerjee":"ডা. সৌময়ী ব্যানার্জী (Dr. Soumyee Banerjee)",
+"· Also call":"· আরও কল করুন","· Rated":"· রেটিং","on Justdial (2 ratings)":"Justdial-এ (2টি রেটিং)",
+"Home sample collection":"বাড়ি থেকে নমুনা সংগ্রহ",
+"Book a visit and give your sample at home — no travel, no waiting room.":"বাড়িতে বসেই নমুনা দিন — যাতায়াত নেই, অপেক্ষাও নেই।",
+"Report on WhatsApp":"WhatsApp-এ রিপোর্ট",
+"Your report comes to your phone, so you can share it with your doctor in one tap.":"রিপোর্ট সরাসরি আপনার ফোনে আসবে, এক ট্যাপেই ডাক্তারকে পাঠাতে পারবেন।",
+"Open 24 hours":"২৪ ঘণ্টা খোলা",
+"Fever at midnight or a fasting test at dawn — call us any time, any day.":"মাঝরাতে জ্বর হোক বা ভোরে খালি পেটের টেস্ট — যেকোনো সময়, যেকোনো দিন কল করুন।",
+"Find your test":"আপনার টেস্ট খুঁজুন",
+"Search by name or pick a category, then add tests to your booking. Not sure which test you need? Call us with your doctor's prescription.":"নাম দিয়ে খুঁজুন বা বিভাগ বেছে নিন, তারপর বুকিংয়ে টেস্ট যোগ করুন। কোন টেস্ট লাগবে বুঝতে না পারলে ডাক্তারের প্রেসক্রিপশন নিয়ে কল করুন।",
+"Search tests":"টেস্ট খুঁজুন",
+"No test matches that search":"এই খোঁজে কোনো টেস্ট মিলল না",
+"Try a shorter word, or call":"ছোট শব্দ দিয়ে চেষ্টা করুন, অথবা কল করুন",
+"— we will guide you.":"— আমরা সাহায্য করব।",
+"Book your test":"টেস্ট বুক করুন",
+"Your selected tests and details go straight to our WhatsApp. We confirm the time and price before collection.":"আপনার বেছে নেওয়া টেস্ট ও তথ্য সরাসরি আমাদের WhatsApp-এ যাবে। নমুনা সংগ্রহের আগে সময় ও দাম নিশ্চিত করে জানাব।",
+"Your booking list":"আপনার বুকিং তালিকা",
+"Nothing added yet.":"এখনও কিছু যোগ করা হয়নি।","Browse tests":"টেস্ট দেখুন",
+"and tap “Add to booking”, or pick a":"এবং “বুকিংয়ে যোগ করুন”-এ ট্যাপ করুন, অথবা নিচে একটি",
+"health package":"হেলথ প্যাকেজ","below.":"বেছে নিন।",
+"Your details":"আপনার তথ্য","Patient name":"রোগীর নাম",
+"Please enter the patient's name.":"রোগীর নাম লিখুন।",
+"Mobile number (WhatsApp)":"মোবাইল নম্বর (WhatsApp)",
+"We send the report and confirmation to this number.":"এই নম্বরে রিপোর্ট ও নিশ্চিতকরণ পাঠানো হবে।",
+"Enter a valid 10-digit mobile number.":"সঠিক 10 অঙ্কের মোবাইল নম্বর দিন।",
+"Preferred date":"পছন্দের তারিখ","Preferred time":"পছন্দের সময়",
+"Morning (7–10 AM)":"সকাল (7–10 AM)","Late morning (10 AM–1 PM)":"বেলা (10 AM–1 PM)",
+"Afternoon (1–5 PM)":"দুপুর (1–5 PM)","Evening (5–9 PM)":"সন্ধ্যা (5–9 PM)",
+"As soon as possible":"যত তাড়াতাড়ি সম্ভব",
+"We come to your home in the Raniganj area":"রানীগঞ্জ এলাকায় আমরা আপনার বাড়িতে যাব",
+"Send booking on WhatsApp":"WhatsApp-এ বুকিং পাঠান",
+"Opens WhatsApp with your booking ready to send. No payment is taken on this page.":"আপনার বুকিং তৈরি অবস্থায় WhatsApp খুলবে। এই পেজে কোনো পেমেন্ট নেওয়া হয় না।",
+"Health packages":"হেলথ প্যাকেজ",
+"Common tests grouped together for a fuller picture of your health. Call for the current package price.":"আপনার স্বাস্থ্যের পূর্ণ ছবি পেতে সাধারণ টেস্টগুলো একসঙ্গে। বর্তমান প্যাকেজের দাম জানতে কল করুন।",
+"Three simple steps, from booking to report.":"বুকিং থেকে রিপোর্ট — তিনটি সহজ ধাপ।",
+"Book":"বুক করুন",
+"Pick your tests above and send the booking on WhatsApp, or simply call +91 70743 80662.":"উপরে টেস্ট বেছে WhatsApp-এ বুকিং পাঠান, অথবা সরাসরি কল করুন +91 70743 80662।",
+"Give your sample":"নমুনা দিন",
+"Visit the centre at Doctor's Colony, Rambagan — or choose home collection and we come to you.":"ডক্টরস কলোনি, রামবাগানের সেন্টারে আসুন — অথবা বাড়ি থেকে সংগ্রহ বেছে নিন, আমরা আপনার কাছে যাব।",
+"Get your report":"রিপোর্ট পান",
+"Your report is sent on WhatsApp once ready, ready to forward to your doctor.":"রিপোর্ট তৈরি হলেই WhatsApp-এ পাঠানো হবে, ডাক্তারকে ফরোয়ার্ড করার জন্য তৈরি।",
+"Careful, hygienic collection":"যত্নে, স্বাস্থ্যসম্মতভাবে সংগ্রহ",
+"Single-use needles and sealed sample tubes for every patient, every time.":"প্রতিটি রোগীর জন্য প্রতিবার একবার ব্যবহারের সুই ও সিল করা নমুনার টিউব।",
+"Fast routine reports":"দ্রুত রুটিন রিপোর্ট",
+"Most routine blood tests are reported the same day; we confirm your report time at booking.":"বেশিরভাগ রুটিন রক্ত পরীক্ষার রিপোর্ট একই দিনে হয়; বুকিংয়ের সময় রিপোর্টের সময় জানিয়ে দিই।",
+"Open day and night":"দিনরাত খোলা",
+"Listed open 24 hours — helpful for urgent fever tests and early-morning fasting samples.":"২৪ ঘণ্টা খোলা — জরুরি জ্বরের টেস্ট ও ভোরে খালি পেটের নমুনার জন্য সুবিধাজনক।",
+"Clear price before you book":"বুকিংয়ের আগেই স্পষ্ট দাম",
+"We confirm the total on call or WhatsApp before collection — no surprises later.":"সংগ্রহের আগে কল বা WhatsApp-এ মোট দাম জানিয়ে দিই — পরে কোনো চমক নেই।",
+"Meet our doctor":"আমাদের ডাক্তার",
+"Supreme Diagnostics, Doctor's Colony, Rambagan, Raniganj — 713358. Call either number for test bookings, home sample collection and report queries, or message us on WhatsApp.":"সুপ্রিম ডায়াগনস্টিকস, ডক্টরস কলোনি, রামবাগান, রানীগঞ্জ — 713358। টেস্ট বুকিং, বাড়ি থেকে নমুনা সংগ্রহ ও রিপোর্ট সংক্রান্ত প্রশ্নের জন্য যেকোনো নম্বরে কল করুন, অথবা WhatsApp-এ মেসেজ করুন।",
+"Common questions":"সাধারণ প্রশ্ন",
+"Walk in any time, or book home collection on WhatsApp.":"যেকোনো সময় সরাসরি আসুন, অথবা WhatsApp-এ বাড়ি থেকে সংগ্রহ বুক করুন।",
+"Get directions":"দিকনির্দেশ পান","Opening hours":"খোলার সময়",
+"Monday – Sunday":"সোমবার – রবিবার","Home collection":"বাড়ি থেকে সংগ্রহ",
+"Reports":"রিপোর্ট","On WhatsApp":"WhatsApp-এ",
+"For fasting tests, morning slots fill first — booking the evening before helps us plan your collection.":"খালি পেটের টেস্টের জন্য সকালের স্লট আগে ভরে যায় — আগের সন্ধ্যায় বুক করলে সংগ্রহের পরিকল্পনা সহজ হয়।",
+"· Dr. Soumyee Banerjee · Raniganj, West Bengal ·":"· ডা. সৌময়ী ব্যানার্জী (Dr. Soumyee Banerjee) · রানীগঞ্জ, পশ্চিমবঙ্গ ·",
+"Website by Ledgerline":"Ledgerline-এর তৈরি ওয়েবসাইট","Booking":"বুকিং"
+};
+var ATTR_BN={
+"Main":"প্রধান",
+"Supreme Diagnostics, Raniganj — home":"সুপ্রিম ডায়াগনস্টিকস, রানীগঞ্জ — হোম",
+"Call Supreme Diagnostics":"সুপ্রিম ডায়াগনস্টিকসে কল করুন",
+"Filter tests by category":"বিভাগ অনুযায়ী টেস্ট ছাঁকুন",
+"Quick actions":"দ্রুত কাজ",
+"Search tests — try “thyroid” or “sugar”":"টেস্ট খুঁজুন — যেমন “thyroid” বা “sugar”",
+"e.g. Rina Das":"যেমন: রীনা দাস",
+"10-digit mobile number":"10 অঙ্কের মোবাইল নম্বর",
+"Illustration of a laboratory technician checking a blood sample beside a microscope and test tubes":"মাইক্রোস্কোপ ও টেস্ট টিউবের পাশে রক্তের নমুনা পরীক্ষা করছেন এমন ল্যাবরেটরি টেকনিশিয়ানের ছবি"
+};
+var CAT_BN={"All":"সব","Blood":"রক্ত","Diabetes":"ডায়াবেটিস","Thyroid":"থাইরয়েড","Heart":"হার্ট","Liver/Kidney":"লিভার/কিডনি","Fever/Infection":"জ্বর/সংক্রমণ","Vitamin":"ভিটামিন"};
+var VAL_BN={"Blood":"রক্ত","Blood · 8–10 hrs fasting":"রক্ত · 8–10 ঘণ্টা খালি পেটে","Blood · 2 hrs after meal":"রক্ত · খাবারের 2 ঘণ্টা পরে","Blood · 10–12 hrs fasting":"রক্ত · 10–12 ঘণ্টা খালি পেটে","At the centre":"সেন্টারে","Urine":"প্রস্রাব","Same day":"একই দিনে","Same visit":"তখনই","1–2 days":"1–2 দিন"};
+var TIME_BN={"Morning (7–10 AM)":"সকাল (7–10 AM)","Late morning (10 AM–1 PM)":"বেলা (10 AM–1 PM)","Afternoon (1–5 PM)":"দুপুর (1–5 PM)","Evening (5–9 PM)":"সন্ধ্যা (5–9 PM)","As soon as possible":"যত তাড়াতাড়ি সম্ভব"};
+function catLabel(c){return bn()?(CAT_BN[c]||c):c}
+function valLabel(v){return bn()?(VAL_BN[v]||v):v}
+function pkgDisplay(name){
+  if(!bn())return name;
+  for(var i=0;i<PACKAGES.length;i++){if(name===PACKAGES[i].n+" package")return PACKAGES[i].nb+" প্যাকেজ"}
+  return name;
+}
+function trSub(sub){
+  if(!bn())return sub;
+  var m=sub.match(/^(\d+) tests included$/);
+  if(m)return m[1]+"টি টেস্ট অন্তর্ভুক্ত";
+  var parts=sub.split(" · report ");
+  if(parts.length===2)return valLabel(parts[0])+" · রিপোর্ট "+valLabel(parts[1].charAt(0).toUpperCase()+parts[1].slice(1));
+  return sub;
+}
+/* Capture static copy once, then swap EN <-> বাংলা in place */
+var staticNodes=[],staticAttrs=[];
+(function captureStatic(){
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      var p=n.parentNode;
+      if(!p||p.tagName==="SCRIPT"||p.tagName==="STYLE")return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }});
+  var n;while((n=walker.nextNode()))staticNodes.push({node:n,en:n.nodeValue});
+  ["placeholder","aria-label","alt"].forEach(function(attr){
+    Array.prototype.forEach.call(document.querySelectorAll("["+attr+"]"),function(el){
+      staticAttrs.push({el:el,attr:attr,en:el.getAttribute(attr)});
+    });
+  });
+})();
+function applyStatic(){
+  staticNodes.forEach(function(x){
+    if(!bn()){x.node.nodeValue=x.en;return}
+    var lead=x.en.match(/^\s*/)[0],trail=x.en.match(/\s*$/)[0],key=x.en.trim();
+    x.node.nodeValue=lead+(TEXT_BN[key]||key)+trail;
+  });
+  staticAttrs.forEach(function(x){
+    x.el.setAttribute(x.attr,bn()?(ATTR_BN[x.en]||x.en):x.en);
+  });
+  document.documentElement.lang=bn()?"bn":"en";
+  document.title=bn()?"সুপ্রিম ডায়াগনস্টিকস — রানীগঞ্জ | ২৪ ঘণ্টা খোলা":"Supreme Diagnostics — Raniganj | Open 24 Hours";
+  document.getElementById("langEn").setAttribute("aria-pressed",bn()?"false":"true");
+  document.getElementById("langBn").setAttribute("aria-pressed",bn()?"true":"false");
+}
+function setLang(next){
+  if(lang===next)return;
+  lang=next;
+  applyStatic();
+  Array.prototype.forEach.call(document.getElementById("chips").children,function(b){
+    b.textContent=catLabel(b.getAttribute("data-cat"));
+  });
+  renderTests();renderPackages();renderSelected();renderFaqs();
+}
+document.getElementById("langEn").addEventListener("click",function(){setLang("en")});
+document.getElementById("langBn").addEventListener("click",function(){setLang("bn")});
+
+
 
 function $(id){return document.getElementById(id)}
 var toastTimer;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
 function isSelected(name){return selected.some(function(x){return x.name===name})}
 function toggleItem(name,sub){
-  if(isSelected(name)){selected=selected.filter(function(x){return x.name!==name});toast(name+" removed")}
-  else{selected.push({name:name,sub:sub});toast(name+" added to booking")}
+  if(isSelected(name)){selected=selected.filter(function(x){return x.name!==name});toast(bn()?pkgDisplay(name)+" সরানো হয়েছে":name+" removed")}
+  else{selected.push({name:name,sub:sub});toast(bn()?pkgDisplay(name)+" বুকিংয়ে যোগ হয়েছে":name+" added to booking")}
   renderTests();renderPackages();renderSelected();
 }
 
 /* Chips */
 CATS.forEach(function(c){
-  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;
+  var b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("data-cat",c);b.textContent=catLabel(c);
   b.setAttribute("aria-pressed",c===activeCat?"true":"false");
   b.addEventListener("click",function(){
     activeCat=c;
-    Array.prototype.forEach.call($("chips").children,function(x){x.setAttribute("aria-pressed",x.textContent===c?"true":"false")});
+    Array.prototype.forEach.call($("chips").children,function(x){x.setAttribute("aria-pressed",x.getAttribute("data-cat")===c?"true":"false")});
     renderTests();
   });
   $("chips").appendChild(b);
@@ -582,25 +735,29 @@ $("search").addEventListener("input",function(e){query=e.target.value.trim().toL
 function renderTests(){
   var list=TESTS.filter(function(t){
     var inCat=activeCat==="All"||t.c===activeCat;
-    var hay=(t.n+" "+t.c+" "+t.k).toLowerCase();
+    var hay=(t.n+" "+t.c+" "+(CAT_BN[t.c]||"")+" "+t.k).toLowerCase();
     return inCat&&(!query||hay.indexOf(query)>-1);
   });
-  $("resultCount").textContent=list.length+(list.length===1?" test":" tests")+(activeCat==="All"?"":" in "+activeCat)+(query?" matching “"+query+"”":"");
+  $("resultCount").textContent=bn()
+    ? list.length+"টি টেস্ট"+(activeCat==="All"?"":" — "+catLabel(activeCat)+" বিভাগে")+(query?" — “"+query+"” মিলেছে":"")
+    : list.length+(list.length===1?" test":" tests")+(activeCat==="All"?"":" in "+activeCat)+(query?" matching “"+query+"”":"");
   $("emptyState").hidden=list.length>0;
   var grid=$("testGrid");grid.innerHTML="";
   list.forEach(function(t){
     var card=document.createElement("article");card.className="tcard";
     var added=isSelected(t.n);
-    card.innerHTML='<span class="cat"></span><h3></h3><div class="meta"><span>Sample: <b class="s"></b></span><span>Typical report: <b class="r"></b></span></div><div class="spacer"></div>';
-    card.querySelector(".cat").textContent=t.c;
+    card.innerHTML='<span class="cat"></span><h3></h3><div class="meta"><span><span class="sl"></span> <b class="s"></b></span><span><span class="rl"></span> <b class="r"></b></span></div><div class="spacer"></div>';
+    card.querySelector(".cat").textContent=catLabel(t.c);
     card.querySelector("h3").textContent=t.n;
-    card.querySelector(".s").textContent=t.s;
-    card.querySelector(".r").textContent=t.r;
+    card.querySelector(".sl").textContent=bn()?"নমুনা:":"Sample:";
+    card.querySelector(".rl").textContent=bn()?"সাধারণত রিপোর্ট:":"Typical report:";
+    card.querySelector(".s").textContent=valLabel(t.s);
+    card.querySelector(".r").textContent=valLabel(t.r);
     var btn=document.createElement("button");btn.type="button";
     btn.className="btn btn-outline btn-sm add-btn"+(added?" added":"");
-    btn.textContent=added?"✓ Added — tap to remove":"Add to booking";
+    btn.textContent=bn()?(added?"✓ যোগ হয়েছে — সরাতে ট্যাপ করুন":"বুকিংয়ে যোগ করুন"):(added?"✓ Added — tap to remove":"Add to booking");
     btn.setAttribute("aria-pressed",added?"true":"false");
-    btn.setAttribute("aria-label",(added?"Remove ":"Add ")+t.n+(added?" from":" to")+" booking");
+    btn.setAttribute("aria-label",bn()?(added?t.n+" বুকিং থেকে সরান":t.n+" বুকিংয়ে যোগ করুন"):((added?"Remove ":"Add ")+t.n+(added?" from":" to")+" booking"));
     btn.addEventListener("click",function(){toggleItem(t.n,t.s+" · report "+t.r.toLowerCase())});
     card.appendChild(btn);grid.appendChild(card);
   });
@@ -612,14 +769,15 @@ function renderPackages(){
     var card=document.createElement("article");card.className="pack"+(p.featured?" featured":"");
     var added=isSelected(p.n+" package");
     var lis=p.items.map(function(i){return '<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span></span></li>'}).join("");
-    card.innerHTML='<span class="tag"></span><h3></h3><p class="for"></p><ul>'+lis+'</ul><div class="spacer"></div><p class="price">Call for price</p>';
-    card.querySelector(".tag").textContent=p.tag;
-    card.querySelector("h3").textContent=p.n;
-    card.querySelector(".for").textContent=p.f;
+    card.innerHTML='<span class="tag"></span><h3></h3><p class="for"></p><ul>'+lis+'</ul><div class="spacer"></div><p class="price"></p>';
+    card.querySelector(".tag").textContent=bn()?p.tagb:p.tag;
+    card.querySelector("h3").textContent=bn()?p.nb:p.n;
+    card.querySelector(".for").textContent=bn()?p.fb:p.f;
+    card.querySelector(".price").textContent=bn()?"দাম জানতে কল করুন":"Call for price";
     Array.prototype.forEach.call(card.querySelectorAll("li span"),function(s,i){s.textContent=p.items[i]});
     var btn=document.createElement("button");btn.type="button";
     btn.className="btn "+(added?"btn-outline":"btn-primary")+" btn-sm add-btn"+(added?" added":"");
-    btn.textContent=added?"✓ Added — tap to remove":"Add package to booking";
+    btn.textContent=bn()?(added?"✓ যোগ হয়েছে — সরাতে ট্যাপ করুন":"প্যাকেজ বুকিংয়ে যোগ করুন"):(added?"✓ Added — tap to remove":"Add package to booking");
     btn.setAttribute("aria-pressed",added?"true":"false");
     btn.addEventListener("click",function(){toggleItem(p.n+" package",p.items.length+" tests included")});
     card.appendChild(btn);grid.appendChild(card);
@@ -633,30 +791,36 @@ function renderSelected(){
   selected.forEach(function(x){
     var li=document.createElement("li");
     li.innerHTML='<span class="nm"><span class="t"></span><span class="sm"></span></span>';
-    li.querySelector(".t").textContent=x.name;
-    li.querySelector(".sm").textContent=x.sub;
-    var rm=document.createElement("button");rm.type="button";rm.className="remove";rm.textContent="Remove";
-    rm.setAttribute("aria-label","Remove "+x.name+" from booking");
+    li.querySelector(".t").textContent=pkgDisplay(x.name);
+    li.querySelector(".sm").textContent=trSub(x.sub);
+    var rm=document.createElement("button");rm.type="button";rm.className="remove";rm.textContent=bn()?"সরান":"Remove";
+    rm.setAttribute("aria-label",bn()?pkgDisplay(x.name)+" বুকিং থেকে সরান":"Remove "+x.name+" from booking");
     rm.addEventListener("click",function(){toggleItem(x.name,x.sub)});
     li.appendChild(rm);ul.appendChild(li);
   });
 }
 
 /* FAQ accordion */
-FAQS.forEach(function(f,i){
+var faqOpen={};
+function renderFaqs(){
+  $("faqList").innerHTML="";
+  FAQS.forEach(function(f,i){
   var wrap=document.createElement("div");wrap.className="faq";
   var btn=document.createElement("button");btn.type="button";
   btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","faq-a-"+i);
   btn.innerHTML='<span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-  btn.querySelector("span").textContent=f.q;
-  var ans=document.createElement("div");ans.className="ans";ans.id="faq-a-"+i;ans.hidden=true;
-  ans.innerHTML="<p></p>";ans.querySelector("p").textContent=f.a;
+  btn.querySelector("span").textContent=bn()?f.qb:f.q;
+  var ans=document.createElement("div");ans.className="ans";ans.id="faq-a-"+i;ans.hidden=!faqOpen[i];
+  btn.setAttribute("aria-expanded",faqOpen[i]?"true":"false");
+  ans.innerHTML="<p></p>";ans.querySelector("p").textContent=bn()?f.ab:f.a;
   btn.addEventListener("click",function(){
     var open=btn.getAttribute("aria-expanded")==="true";
+    faqOpen[i]=!open;
     btn.setAttribute("aria-expanded",open?"false":"true");ans.hidden=open;
   });
   wrap.appendChild(btn);wrap.appendChild(ans);$("faqList").appendChild(wrap);
-});
+  });
+}
 
 /* Booking submit → WhatsApp */
 function setInvalid(id,bad){$(id).classList.toggle("invalid",bad);return !bad}
@@ -666,25 +830,37 @@ $("bookForm").addEventListener("submit",function(e){
   var phone=$("phone").value.replace(/[\s-]/g,"").replace(/^\+91/,"").replace(/^91(?=\d{10}$)/,"");
   var okName=setInvalid("f-name",name.length<2);
   var okPhone=setInvalid("f-phone",!/^[6-9]\d{9}$/.test(phone));
-  if(!selected.length){toast("Add at least one test or package first");document.getElementById("tests").scrollIntoView({behavior:"smooth"});return}
+  if(!selected.length){toast(bn()?"আগে অন্তত একটি টেস্ট বা প্যাকেজ যোগ করুন":"Add at least one test or package first");document.getElementById("tests").scrollIntoView({behavior:"smooth"});return}
   if(!okName){$("name").focus();return}
   if(!okPhone){$("phone").focus();return}
   var dateVal=$("date").value;
-  var dateStr="Flexible";
-  if(dateVal){var d=new Date(dateVal+"T00:00:00");dateStr=d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
-  var lines=[
+  var dateStr=bn()?"যেকোনো দিন চলবে":"Flexible";
+  if(dateVal){var d=new Date(dateVal+"T00:00:00");dateStr=d.toLocaleDateString(bn()?"bn-IN":"en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}
+  var lines=bn()?[
+    "নমস্কার Supreme Diagnostics, আমি একটি টেস্ট বুক করতে চাই।",
+    "",
+    "রোগী: "+name,
+    "মোবাইল: "+phone,
+    "টেস্টসমূহ:"
+  ]:[
     "Hello Supreme Diagnostics, I want to book a test.",
     "",
     "Patient: "+name,
     "Mobile: "+phone,
-    "Tests:",
+    "Tests:"
   ];
-  selected.forEach(function(x){lines.push("• "+x.name)});
-  lines.push("Preferred: "+dateStr+", "+$("time").value);
-  lines.push("Home sample collection: "+($("home").checked?"Yes":"No, I will visit the centre"));
-  lines.push("Please confirm the time and total price. Thank you.");
+  selected.forEach(function(x){lines.push("• "+pkgDisplay(x.name))});
+  if(bn()){
+    lines.push("পছন্দের সময়: "+dateStr+", "+(TIME_BN[$("time").value]||$("time").value));
+    lines.push("বাড়ি থেকে নমুনা সংগ্রহ: "+($("home").checked?"হ্যাঁ":"না, আমি সেন্টারে আসব"));
+    lines.push("অনুগ্রহ করে সময় ও মোট দাম নিশ্চিত করুন। ধন্যবাদ।");
+  }else{
+    lines.push("Preferred: "+dateStr+", "+$("time").value);
+    lines.push("Home sample collection: "+($("home").checked?"Yes":"No, I will visit the centre"));
+    lines.push("Please confirm the time and total price. Thank you.");
+  }
   window.open("https://wa.me/917074380662?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
-  toast("Opening WhatsApp with your booking…");
+  toast(bn()?"WhatsApp খুলছে, আপনার বুকিংসহ…":"Opening WhatsApp with your booking…");
 });
 ["name","phone"].forEach(function(id){
   $(id).addEventListener("input",function(){$("f-"+id).classList.remove("invalid")});
@@ -695,7 +871,7 @@ var tom=new Date();tom.setDate(tom.getDate()+1);
 $("date").value=tom.toISOString().slice(0,10);
 $("date").min=new Date().toISOString().slice(0,10);
 
-renderTests();renderPackages();renderSelected();
+renderTests();renderPackages();renderSelected();renderFaqs();
 </script>
 </body>
 </html>
