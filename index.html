@@ -827,33 +827,33 @@ footer{background:var(--night);color:var(--dim);border:0;padding-bottom:0;overfl
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 var TESTS=[
- {n:"Complete Blood Count (CBC)",c:"Blood",s:"Blood",k:"cbc haemoglobin platelet wbc rbc infection anaemia"},
- {n:"ESR",c:"Blood",s:"Blood",k:"esr inflammation"},
- {n:"Haemoglobin (Hb)",c:"Blood",s:"Blood",k:"hb anaemia hemoglobin"},
- {n:"Platelet Count",c:"Blood",s:"Blood",k:"platelet dengue fever"},
- {n:"Blood Group & Rh Type",c:"Blood",s:"Blood",k:"blood group rh positive negative"},
- {n:"Fasting Blood Sugar (FBS)",c:"Diabetes",s:"Blood · 8–10 hrs fasting",k:"sugar glucose fasting diabetes fbs"},
- {n:"Post-Prandial Blood Sugar (PPBS)",c:"Diabetes",s:"Blood · 2 hrs after meal",k:"sugar glucose pp diabetes"},
- {n:"Random Blood Sugar (RBS)",c:"Diabetes",s:"Blood",k:"sugar glucose random diabetes"},
- {n:"HbA1c (3-month sugar average)",c:"Diabetes",s:"Blood",k:"hba1c sugar diabetes average"},
- {n:"Thyroid Profile (T3, T4, TSH)",c:"Thyroid",s:"Blood",k:"thyroid t3 t4 tsh hormone"},
- {n:"TSH",c:"Thyroid",s:"Blood",k:"tsh thyroid"},
- {n:"Lipid Profile (Cholesterol)",c:"Heart",s:"Blood · 10–12 hrs fasting",k:"lipid cholesterol triglyceride heart hdl ldl"},
- {n:"ECG",c:"Heart",s:"At the centre",k:"ecg heart electrocardiogram chest"},
- {n:"Blood Pressure Check",c:"Heart",s:"At the centre",k:"bp blood pressure hypertension"},
- {n:"Liver Function Test (LFT)",c:"Liver/Kidney",s:"Blood",k:"lft liver bilirubin sgot sgpt jaundice"},
- {n:"Kidney Function Test (KFT)",c:"Liver/Kidney",s:"Blood",k:"kft kidney urea creatinine renal"},
- {n:"Urea & Creatinine",c:"Liver/Kidney",s:"Blood",k:"urea creatinine kidney"},
- {n:"Uric Acid",c:"Liver/Kidney",s:"Blood",k:"uric acid gout joint"},
- {n:"Urine Routine & Microscopy",c:"Liver/Kidney",s:"Urine",k:"urine routine infection uti"},
- {n:"Dengue NS1 Antigen",c:"Fever/Infection",s:"Blood",k:"dengue ns1 fever mosquito"},
- {n:"Malaria Parasite (MP)",c:"Fever/Infection",s:"Blood",k:"malaria mp fever parasite"},
- {n:"Widal Test (Typhoid)",c:"Fever/Infection",s:"Blood",k:"widal typhoid fever"},
- {n:"CRP (C-Reactive Protein)",c:"Fever/Infection",s:"Blood",k:"crp infection inflammation fever"},
- {n:"Vitamin D (25-OH)",c:"Vitamin",s:"Blood",k:"vitamin d bone deficiency"},
- {n:"Vitamin B12",c:"Vitamin",s:"Blood",k:"vitamin b12 nerve weakness"},
- {n:"Iron Studies",c:"Vitamin",s:"Blood",k:"iron ferritin anaemia"},
- {n:"Calcium",c:"Vitamin",s:"Blood",k:"calcium bone"}
+ {n:"Complete Blood Count (CBC)",c:"Blood",s:"Blood",r:"Same day",k:"cbc haemoglobin platelet wbc rbc infection anaemia"},
+ {n:"ESR",c:"Blood",s:"Blood",r:"Same day",k:"esr inflammation"},
+ {n:"Haemoglobin (Hb)",c:"Blood",s:"Blood",r:"Same day",k:"hb anaemia hemoglobin"},
+ {n:"Platelet Count",c:"Blood",s:"Blood",r:"Same day",k:"platelet dengue fever"},
+ {n:"Blood Group & Rh Type",c:"Blood",s:"Blood",r:"Same day",k:"blood group rh positive negative"},
+ {n:"Fasting Blood Sugar (FBS)",c:"Diabetes",s:"Blood · 8–10 hrs fasting",r:"Same day",k:"sugar glucose fasting diabetes fbs"},
+ {n:"Post-Prandial Blood Sugar (PPBS)",c:"Diabetes",s:"Blood · 2 hrs after meal",r:"Same day",k:"sugar glucose pp diabetes"},
+ {n:"Random Blood Sugar (RBS)",c:"Diabetes",s:"Blood",r:"Same day",k:"sugar glucose random diabetes"},
+ {n:"HbA1c (3-month sugar average)",c:"Diabetes",s:"Blood",r:"Same day",k:"hba1c sugar diabetes average"},
+ {n:"Thyroid Profile (T3, T4, TSH)",c:"Thyroid",s:"Blood",r:"Same day",k:"thyroid t3 t4 tsh hormone"},
+ {n:"TSH",c:"Thyroid",s:"Blood",r:"Same day",k:"tsh thyroid"},
+ {n:"Lipid Profile (Cholesterol)",c:"Heart",s:"Blood · 10–12 hrs fasting",r:"Same day",k:"lipid cholesterol triglyceride heart hdl ldl"},
+ {n:"ECG",c:"Heart",s:"At the centre",r:"Same visit",k:"ecg heart electrocardiogram chest"},
+ {n:"Blood Pressure Check",c:"Heart",s:"At the centre",r:"Same visit",k:"bp blood pressure hypertension"},
+ {n:"Liver Function Test (LFT)",c:"Liver/Kidney",s:"Blood",r:"Same day",k:"lft liver bilirubin sgot sgpt jaundice"},
+ {n:"Kidney Function Test (KFT)",c:"Liver/Kidney",s:"Blood",r:"Same day",k:"kft kidney urea creatinine renal"},
+ {n:"Urea & Creatinine",c:"Liver/Kidney",s:"Blood",r:"Same day",k:"urea creatinine kidney"},
+ {n:"Uric Acid",c:"Liver/Kidney",s:"Blood",r:"Same day",k:"uric acid gout joint"},
+ {n:"Urine Routine & Microscopy",c:"Liver/Kidney",s:"Urine",r:"Same day",k:"urine routine infection uti"},
+ {n:"Dengue NS1 Antigen",c:"Fever/Infection",s:"Blood",r:"Same day",k:"dengue ns1 fever mosquito"},
+ {n:"Malaria Parasite (MP)",c:"Fever/Infection",s:"Blood",r:"Same day",k:"malaria mp fever parasite"},
+ {n:"Widal Test (Typhoid)",c:"Fever/Infection",s:"Blood",r:"Same day",k:"widal typhoid fever"},
+ {n:"CRP (C-Reactive Protein)",c:"Fever/Infection",s:"Blood",r:"Same day",k:"crp infection inflammation fever"},
+ {n:"Vitamin D (25-OH)",c:"Vitamin",s:"Blood",r:"1–2 days",k:"vitamin d bone deficiency"},
+ {n:"Vitamin B12",c:"Vitamin",s:"Blood",r:"1–2 days",k:"vitamin b12 nerve weakness"},
+ {n:"Iron Studies",c:"Vitamin",s:"Blood",r:"1–2 days",k:"iron ferritin anaemia"},
+ {n:"Calcium",c:"Vitamin",s:"Blood",r:"Same day",k:"calcium bone"}
 ];
 var PACKAGES=[
  {n:"Basic Health Check",nb:"বেসিক হেলথ চেক",tag:"Everyday screening",tagb:"নিয়মিত স্ক্রিনিং",f:"A simple yearly check for adults.",fb:"প্রাপ্তবয়স্কদের জন্য সহজ বার্ষিক পরীক্ষা।",items:["Complete Blood Count (CBC)","Fasting Blood Sugar","Lipid Profile (Cholesterol)","Liver Function Test (LFT)","Kidney Function Test (KFT)","Urine Routine & Microscopy"]},
@@ -989,7 +989,7 @@ var ATTR_BN={
  "Supreme Diagnostics entrance in the evening with the illuminated signboard and marigold garlands": "সন্ধ্যায় সুপ্রিম ডায়াগনস্টিকসের প্রবেশপথ, আলোকিত সাইনবোর্ড ও গাঁদা ফুলের মালাসহ"
 };
 var CAT_BN={"All":"সব","Blood":"রক্ত","Diabetes":"ডায়াবেটিস","Thyroid":"থাইরয়েড","Heart":"হার্ট","Liver/Kidney":"লিভার/কিডনি","Fever/Infection":"জ্বর/সংক্রমণ","Vitamin":"ভিটামিন"};
-var VAL_BN={"Blood":"রক্ত","Blood · 8–10 hrs fasting":"রক্ত · 8–10 ঘণ্টা খালি পেটে","Blood · 2 hrs after meal":"রক্ত · খাবারের 2 ঘণ্টা পরে","Blood · 10–12 hrs fasting":"রক্ত · 10–12 ঘণ্টা খালি পেটে","At the centre":"সেন্টারে","Urine":"প্রস্রাব"};
+var VAL_BN={"Blood":"রক্ত","Blood · 8–10 hrs fasting":"রক্ত · 8–10 ঘণ্টা খালি পেটে","Blood · 2 hrs after meal":"রক্ত · খাবারের 2 ঘণ্টা পরে","Blood · 10–12 hrs fasting":"রক্ত · 10–12 ঘণ্টা খালি পেটে","At the centre":"সেন্টারে","Urine":"প্রস্রাব","Same day":"একই দিনে","Same visit":"তখনই","1–2 days":"1–2 দিন"};
 var TIME_BN={"Morning (7–10 AM)":"সকাল (7–10 AM)","Late morning (10 AM–1 PM)":"বেলা (10 AM–1 PM)","Afternoon (1–5 PM)":"দুপুর (1–5 PM)","Evening (5–9 PM)":"সন্ধ্যা (5–9 PM)","As soon as possible":"যত তাড়াতাড়ি সম্ভব"};
 function catLabel(c){return bn()?(CAT_BN[c]||c):c}
 function valLabel(v){return bn()?(VAL_BN[v]||v):v}
@@ -1002,7 +1002,9 @@ function trSub(sub){
   if(!bn())return sub;
   var m=sub.match(/^(\d+) tests included$/);
   if(m)return m[1]+"টি টেস্ট অন্তর্ভুক্ত";
-  return valLabel(sub);
+  var parts=sub.split(" · report ");
+  if(parts.length===2)return valLabel(parts[0])+" · রিপোর্ট "+valLabel(parts[1].charAt(0).toUpperCase()+parts[1].slice(1));
+  return sub;
 }
 /* Capture static copy once, then swap EN <-> বাংলা in place */
 var staticNodes=[],staticAttrs=[];
@@ -1062,7 +1064,7 @@ function findPack(name){return PACKAGES.filter(function(p){return p.n+" package"
 function packTests(p){return p.items.map(findTest)}
 function subOf(name){
   var p=findPack(name);if(p)return p.items.length+" tests included";
-  var t=findTest(name);return t.s;
+  var t=findTest(name);return t.s+" · report "+t.r.toLowerCase();
 }
 function sampleOf(t){return valLabel(t.s.split(" · ")[0])}
 function prepOf(t){return t.s.split(" · ")[1]||""}
@@ -1143,11 +1145,12 @@ function renderTests(){
     var info=el("button","tinfo");info.type="button";info.setAttribute("aria-controls",id);
     info.innerHTML='<span class="tx"><b></b><small></small></span>'+CHEV;
     info.querySelector("b").textContent=t.n;
-    info.querySelector("small").textContent=sampleOf(t)+(prepOf(t)?" · "+prepLabel(prepOf(t)):"");
+    info.querySelector("small").textContent=L("Report: ","রিপোর্ট: ")+valLabel(t.r)+(prepOf(t)?" · "+prepLabel(prepOf(t)):"");
     var more=el("dl","tmore");more.id=id;
     var inP=PACKAGES.filter(function(p){return packTests(p).indexOf(t)>-1}).map(function(p){return L(p.n,p.nb)});
     [[L("Sample","নমুনা"),sampleOf(t)],
      [L("Before the test","টেস্টের আগে"),prepOf(t)?prepLabel(prepOf(t)):L("No fasting listed. Ask us if unsure.","খালি পেটের উল্লেখ নেই। নিশ্চিত না হলে জিজ্ঞেস করুন।")],
+     [L("Typical report","সাধারণত রিপোর্ট"),valLabel(t.r)],
      inP.length?[L("Also in","এই প্যাকেজেও আছে"),inP.join(", ")]:null].forEach(function(r){
       if(r){more.appendChild(el("dt","",r[0]));more.appendChild(el("dd","",r[1]))}
     });
