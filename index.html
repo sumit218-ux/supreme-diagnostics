@@ -492,6 +492,8 @@ html:not(.anim) .clock{display:none}
 .helper .svc-chips{margin-top:var(--space-4)}.story .row{display:flex;flex-wrap:wrap;gap:12px}.story .btn-line{color:#fff;border-color:#fff;background:transparent}
 #lab{scroll-margin-top:96px}
 
+.other-doctor{padding-bottom:0}
+
 /* No live blur behind the bottom bar on phones */
 @media(max-width:899px){.action-bar{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}}
 
@@ -541,7 +543,7 @@ footer{background:var(--night);color:var(--dim);border:0;padding-bottom:0;overfl
       <span><b>Supreme Diagnostics</b><small class="tagline">Quality with Affordability</small></span>
     </a>
     <div class="nav-links" id="navLinks">
-      <a href="#lab">Our lab</a><a href="#doctor">Doctor</a><a href="#visit">Contact</a>
+      <a href="#tests">Book a test</a><a href="#packages">Packages</a><a href="#booking" id="navHome">Home collection</a><a href="#doctor">Doctors</a><a href="#reports">Reports</a><a href="#visit">Contact</a>
     </div>
     <div class="lang-toggle" role="group" aria-label="Language / ভাষা">
       <button type="button" id="langEn" aria-pressed="true">EN</button>
@@ -593,14 +595,163 @@ footer{background:var(--night);color:var(--dim);border:0;padding-bottom:0;overfl
       </div>
   </div></div></section>
 
+  <!-- Tests, booking, packages -->
+  <section id="tests" aria-labelledby="tests-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="tests-h">Find your test</h2>
+        <p>Search by name or pick a category, then add tests to your booking. Not sure which test you need? Call us with your doctor's prescription.</p>
+      </div>
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <label class="sr" for="search" style="position:absolute;left:-9999px">Search tests</label>
+          <input id="search" type="search" placeholder="Search tests — try “thyroid” or “sugar”" autocomplete="off">
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Filter tests by category"></div>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="test-grid" id="testGrid"></div>
+      <button type="button" class="btn btn-outline show-all" id="showAll" hidden></button>
+      <div class="empty" id="emptyState" hidden>
+        <h3>No test matches that search</h3>
+        <p>Try a shorter word, or call <a href="tel:+917074380662">+91 70743 80662</a> — we will guide you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" class="booking" aria-labelledby="booking-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="booking-h">Book your test</h2>
+        <p>Your selected tests and details go straight to our WhatsApp. We confirm the time and price before collection.</p>
+      </div>
+      <div class="book-grid">
+        <form class="panel" id="bookForm" novalidate>
+          <ol class="prog" id="prog">
+            <li><button type="button" data-step="1">1. <span>Tests</span></button></li>
+            <li><button type="button" data-step="2">2. <span>Time</span></button></li>
+            <li><button type="button" data-step="3">3. <span>Details</span></button></li>
+          </ol>
+          <div data-pane="1">
+            <h3 tabindex="-1">Your booking list</h3>
+            <ul class="sel-list" id="selList"></ul>
+            <p class="sel-empty" id="selEmpty">Nothing added yet. <a href="#tests">Browse tests</a> and tap “Add”, or pick a <a href="#packages">health package</a> below.</p>
+            <p class="prep" id="selPrep" hidden></p>
+          </div>
+          <div data-pane="2" hidden>
+            <h3 tabindex="-1">When and where?</h3>
+            <div class="field" role="group" aria-labelledby="date-l">
+              <label class="lb" id="date-l" for="date">Preferred date</label>
+              <div class="date-row">
+                <button type="button" class="chip" data-day="0">Today</button>
+                <button type="button" class="chip" data-day="1">Tomorrow</button>
+                <button type="button" class="chip" data-day="any">Any day</button>
+                <input id="date" type="date">
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend>Preferred time</legend>
+              <div class="opts" id="times"></div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>Where should we take the sample?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="place" value="centre" checked><span><span>At the centre</span><small>Doctor's Colony, Rambagan</small></span></label>
+                <label class="opt"><input type="radio" name="place" value="home" id="home"><span><span>Home sample collection</span><small>We come to your home in the Raniganj area</small></span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div data-pane="3" hidden>
+            <h3 tabindex="-1">Your details</h3>
+            <div class="field" id="f-name">
+              <label class="lb" for="name">Patient name</label>
+              <input id="name" type="text" autocomplete="name" placeholder="e.g. Rina Das" aria-describedby="e-name">
+              <p class="err" id="e-name">Please enter the patient's name.</p>
+            </div>
+            <div class="field" id="f-phone">
+              <label class="lb" for="phone">Mobile number (WhatsApp)</label>
+              <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" maxlength="16" aria-describedby="e-phone">
+              <p class="hint">We send the report and confirmation to this number.</p>
+              <p class="err" id="e-phone">Enter a valid 10-digit mobile number.</p>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn btn-outline" type="button" id="backBtn">Back</button>
+            <button class="btn btn-warm" type="submit" id="waBtn"></button>
+          </div>
+          <p class="book-note">Opens WhatsApp with your booking ready to send. No payment is taken on this page.</p>
+        </form>
+        <div class="panel preview early" id="preview">
+          <h3>Your WhatsApp message</h3>
+          <p>This is what we will receive. It is sent only when you press send in WhatsApp.</p>
+          <div class="bubble" id="bubble"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages" aria-labelledby="pack-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="pack-h">Health packages</h2>
+        <p>Common tests grouped together for a fuller picture of your health. Call for the current package price.</p>
+      </div>
+      <div class="pack-grid" id="packGrid"></div>
+      <button type="button" class="btn btn-outline cmp-toggle" id="cmpToggle" aria-expanded="false" aria-controls="cmpBox"></button>
+      <div class="cmp-box" id="cmpBox" hidden></div>
+    </div>
+  </section>
+
   <!-- Scene: Dr. Das's board prints -->
-  <section class="scene story printing" id="doctor" style="--len:240" aria-labelledby="doctor-h"><div class="pin">
+  <section class="scene story printing" id="doctor" style="--len:240;margin-top:var(--space-16)" aria-labelledby="doctor-h"><div class="pin">
     <svg class="pulse" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M0 160H240l24-26 24 26h44l20-120 34 220 26-100h70l26-34 28 34H760l24-26 24 26h44l20-120 34 220 26-100h70l26-34 28 34h388"/></svg>
     <div class="wrap duo">
     <div class="copy"><h2 id="doctor-h">Dr. Dibyendu Das</h2><p class="sub">Physician – Cardiologist<br>Mon – Friday, 11 AM to 5 PM</p>
       <div class="row"><a class="btn btn-warm" href="tel:+919800301859">Call +91 98003 01859</a><a class="btn btn-line" href="tel:+919563274544">Call +91 95632 74544</a></div></div>
     <div class="printer" aria-hidden="true"><i></i><div class="roll"><div class="receipt"><b>Supreme Diagnostics</b><small class="tagline">Quality with Affordability</small><hr><b>Dr. Dibyendu Das</b><p>M.B.B.S. M.D. (Medicine)</p><p>D.M. (Cardiology)</p><p>Physician – Cardiologist</p><hr><p>Mon – Friday <span>11 AM to 5 PM</span></p></div></div></div></div>
   </div></section>
+
+  <section class="other-doctor" aria-label="Dr. Soumyee Banerjee">
+    <div class="wrap">
+      <div class="doctor-card">
+        <div class="doctor-avatar" aria-hidden="true">SB</div>
+        <div class="doctor-info">
+          <p class="doctor-name">Dr. Soumyee Banerjee</p>
+          <div class="doctor-actions">
+            <a class="btn btn-primary" href="tel:+917074380662">Call +91 70743 80662</a>
+            <a class="btn btn-outline" href="tel:+918967331008">Call +91 89673 31008</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reports -->
+  <section id="reports" aria-labelledby="reports-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="reports-h">Get my report</h2>
+        <p>Already given your sample? Fill this in and ask for your report on WhatsApp.</p>
+      </div>
+      <form class="panel report-form" id="reportForm" novalidate>
+        <div class="two-col">
+          <div class="field" id="f-rname">
+            <label class="lb" for="rname">Patient name</label>
+            <input id="rname" type="text" autocomplete="name" placeholder="e.g. Rina Das" aria-describedby="e-rname">
+            <p class="err" id="e-rname">Please enter the patient's name.</p>
+          </div>
+          <div class="field" id="f-rdate">
+            <label class="lb" for="rdate">Test date</label>
+            <input id="rdate" type="date" aria-describedby="e-rdate">
+            <p class="err" id="e-rdate">Choose the day the sample was given.</p>
+          </div>
+        </div>
+        <button class="btn btn-warm" type="submit">Ask for my report on WhatsApp</button>
+        <p class="book-note">Opens WhatsApp with your message ready to send. For an urgent report, call <a href="tel:+917074380662">+91 70743 80662</a>.</p>
+      </form>
+    </div>
+  </section>
 
   <!-- Visit -->
   <section id="visit" aria-labelledby="visit-h">
@@ -642,26 +793,124 @@ footer{background:var(--night);color:var(--dim);border:0;padding-bottom:0;overfl
   <p class="word" aria-hidden="true">supreme</p>
 </footer>
 
+<div class="tray" id="tray" role="region" aria-label="Your booking list" hidden>
+  <p><b id="trayCount"></b><span id="trayPrep"></span></p>
+  <a class="btn btn-warm btn-sm" href="#booking">Review booking</a>
+</div>
 <div class="action-bar" role="navigation" aria-label="Quick actions">
   <a class="btn btn-primary" href="tel:+917074380662">Call now</a>
-  <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Supreme+Diagnostics+Doctor%27s+Colony+Rambagan+Madhusarani+Searsole+Rajbari+Raniganj+713358" target="_blank" rel="noopener">Directions</a>
-  <a class="btn btn-warm" href="https://wa.me/917074380662?text=Hello%20Supreme%20Diagnostics" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-outline" href="#booking">Booking <span class="count-pill" id="barCount">0</span></a>
+  <a class="btn btn-warm" href="https://wa.me/917074380662?text=Hello%20Supreme%20Diagnostics%2C%20I%20want%20to%20book%20a%20test." target="_blank" rel="noopener">WhatsApp</a>
 </div>
 
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+var TESTS=[
+ {n:"Complete Blood Count (CBC)",c:"Blood",s:"Blood",k:"cbc haemoglobin platelet wbc rbc infection anaemia"},
+ {n:"ESR",c:"Blood",s:"Blood",k:"esr inflammation"},
+ {n:"Haemoglobin (Hb)",c:"Blood",s:"Blood",k:"hb anaemia hemoglobin"},
+ {n:"Platelet Count",c:"Blood",s:"Blood",k:"platelet dengue fever"},
+ {n:"Blood Group & Rh Type",c:"Blood",s:"Blood",k:"blood group rh positive negative"},
+ {n:"Fasting Blood Sugar (FBS)",c:"Diabetes",s:"Blood · 8–10 hrs fasting",k:"sugar glucose fasting diabetes fbs"},
+ {n:"Post-Prandial Blood Sugar (PPBS)",c:"Diabetes",s:"Blood · 2 hrs after meal",k:"sugar glucose pp diabetes"},
+ {n:"Random Blood Sugar (RBS)",c:"Diabetes",s:"Blood",k:"sugar glucose random diabetes"},
+ {n:"HbA1c (3-month sugar average)",c:"Diabetes",s:"Blood",k:"hba1c sugar diabetes average"},
+ {n:"Thyroid Profile (T3, T4, TSH)",c:"Thyroid",s:"Blood",k:"thyroid t3 t4 tsh hormone"},
+ {n:"TSH",c:"Thyroid",s:"Blood",k:"tsh thyroid"},
+ {n:"Lipid Profile (Cholesterol)",c:"Heart",s:"Blood · 10–12 hrs fasting",k:"lipid cholesterol triglyceride heart hdl ldl"},
+ {n:"ECG",c:"Heart",s:"At the centre",k:"ecg heart electrocardiogram chest"},
+ {n:"Blood Pressure Check",c:"Heart",s:"At the centre",k:"bp blood pressure hypertension"},
+ {n:"Liver Function Test (LFT)",c:"Liver/Kidney",s:"Blood",k:"lft liver bilirubin sgot sgpt jaundice"},
+ {n:"Kidney Function Test (KFT)",c:"Liver/Kidney",s:"Blood",k:"kft kidney urea creatinine renal"},
+ {n:"Urea & Creatinine",c:"Liver/Kidney",s:"Blood",k:"urea creatinine kidney"},
+ {n:"Uric Acid",c:"Liver/Kidney",s:"Blood",k:"uric acid gout joint"},
+ {n:"Urine Routine & Microscopy",c:"Liver/Kidney",s:"Urine",k:"urine routine infection uti"},
+ {n:"Dengue NS1 Antigen",c:"Fever/Infection",s:"Blood",k:"dengue ns1 fever mosquito"},
+ {n:"Malaria Parasite (MP)",c:"Fever/Infection",s:"Blood",k:"malaria mp fever parasite"},
+ {n:"Widal Test (Typhoid)",c:"Fever/Infection",s:"Blood",k:"widal typhoid fever"},
+ {n:"CRP (C-Reactive Protein)",c:"Fever/Infection",s:"Blood",k:"crp infection inflammation fever"},
+ {n:"Vitamin D (25-OH)",c:"Vitamin",s:"Blood",k:"vitamin d bone deficiency"},
+ {n:"Vitamin B12",c:"Vitamin",s:"Blood",k:"vitamin b12 nerve weakness"},
+ {n:"Iron Studies",c:"Vitamin",s:"Blood",k:"iron ferritin anaemia"},
+ {n:"Calcium",c:"Vitamin",s:"Blood",k:"calcium bone"}
+];
+var PACKAGES=[
+ {n:"Basic Health Check",nb:"বেসিক হেলথ চেক",tag:"Everyday screening",tagb:"নিয়মিত স্ক্রিনিং",f:"A simple yearly check for adults.",fb:"প্রাপ্তবয়স্কদের জন্য সহজ বার্ষিক পরীক্ষা।",items:["Complete Blood Count (CBC)","Fasting Blood Sugar","Lipid Profile (Cholesterol)","Liver Function Test (LFT)","Kidney Function Test (KFT)","Urine Routine & Microscopy"]},
+ {n:"Diabetes Care",nb:"ডায়াবেটিস কেয়ার",tag:"Diabetes screening",tagb:"ডায়াবেটিস স্ক্রিনিং",f:"For people with diabetes or high sugar risk.",fb:"যাঁদের ডায়াবেটিস আছে বা সুগারের ঝুঁকি বেশি, তাঁদের জন্য।",items:["Fasting Blood Sugar (FBS)","Post-Prandial Blood Sugar (PPBS)","HbA1c (3-month sugar average)","Lipid Profile (Cholesterol)","Kidney Function Test (KFT)","Urine Routine & Microscopy"],featured:true},
+ {n:"Full Body Checkup",nb:"ফুল বডি চেকআপ",tag:"Complete picture",tagb:"সম্পূর্ণ ছবি",f:"Our widest routine screening in one visit.",fb:"একবারেই আমাদের সবচেয়ে বিস্তৃত রুটিন স্ক্রিনিং।",items:["Complete Blood Count (CBC)","HbA1c (3-month sugar average)","Thyroid Profile (T3, T4, TSH)","Lipid Profile (Cholesterol)","Liver Function Test (LFT)","Kidney Function Test (KFT)","Vitamin D (25-OH)","Vitamin B12","Urine Routine & Microscopy","ECG"]}
+];
+var CATS=["All","Blood","Diabetes","Thyroid","Heart","Liver/Kidney","Fever/Infection","Vitamin"];
+var selected=[]; /* item names */
+var activeCat="All", query="";
+
+/* ---- Language: English / বাংলা (in-memory choice) ---- */
+var lang="en";
+function bn(){return lang==="bn"}
 var TEXT_BN={
- "Doctor": "ডাক্তার",
+ "Tests": "টেস্ট",
+ "Packages": "প্যাকেজ",
  "Call now": "এখনই কল করুন",
  "Call +91 70743 80662": "কল করুন +91 70743 80662",
  "Call +91 89673 31008": "কল করুন +91 89673 31008",
  "Dr. Soumyee Banerjee": "ডা. সৌময়ী ব্যানার্জী (Dr. Soumyee Banerjee)",
+ "Home sample collection": "বাড়ি থেকে নমুনা সংগ্রহ",
+ "Find your test": "আপনার টেস্ট খুঁজুন",
+ "Search by name or pick a category, then add tests to your booking. Not sure which test you need? Call us with your doctor's prescription.": "নাম দিয়ে খুঁজুন বা বিভাগ বেছে নিন, তারপর বুকিংয়ে টেস্ট যোগ করুন। কোন টেস্ট লাগবে বুঝতে না পারলে ডাক্তারের প্রেসক্রিপশন নিয়ে কল করুন।",
+ "Search tests": "টেস্ট খুঁজুন",
+ "No test matches that search": "এই খোঁজে কোনো টেস্ট মিলল না",
+ "Try a shorter word, or call": "ছোট শব্দ দিয়ে চেষ্টা করুন, অথবা কল করুন",
+ "— we will guide you.": "— আমরা সাহায্য করব।",
+ "Book your test": "টেস্ট বুক করুন",
+ "Your selected tests and details go straight to our WhatsApp. We confirm the time and price before collection.": "আপনার বেছে নেওয়া টেস্ট ও তথ্য সরাসরি আমাদের WhatsApp-এ যাবে। নমুনা সংগ্রহের আগে সময় ও দাম নিশ্চিত করে জানাব।",
+ "Your booking list": "আপনার বুকিং তালিকা",
+ "Nothing added yet.": "এখনও কিছু যোগ করা হয়নি।",
+ "Browse tests": "টেস্ট দেখুন",
+ "health package": "হেলথ প্যাকেজ",
+ "below.": "বেছে নিন।",
+ "Your details": "আপনার তথ্য",
+ "Patient name": "রোগীর নাম",
+ "Please enter the patient's name.": "রোগীর নাম লিখুন।",
+ "Mobile number (WhatsApp)": "মোবাইল নম্বর (WhatsApp)",
+ "We send the report and confirmation to this number.": "এই নম্বরে রিপোর্ট ও নিশ্চিতকরণ পাঠানো হবে।",
+ "Enter a valid 10-digit mobile number.": "সঠিক 10 অঙ্কের মোবাইল নম্বর দিন।",
+ "Preferred date": "পছন্দের তারিখ",
+ "Preferred time": "পছন্দের সময়",
+ "We come to your home in the Raniganj area": "রানীগঞ্জ এলাকায় আমরা আপনার বাড়িতে যাব",
+ "Opens WhatsApp with your booking ready to send. No payment is taken on this page.": "আপনার বুকিং তৈরি অবস্থায় WhatsApp খুলবে। এই পেজে কোনো পেমেন্ট নেওয়া হয় না।",
+ "Health packages": "হেলথ প্যাকেজ",
+ "Common tests grouped together for a fuller picture of your health. Call for the current package price.": "আপনার স্বাস্থ্যের পূর্ণ ছবি পেতে সাধারণ টেস্টগুলো একসঙ্গে। বর্তমান প্যাকেজের দাম জানতে কল করুন।",
  "Dr. Dibyendu Das": "ডা. দিব্যেন্দু দাস (Dr. Dibyendu Das)",
  "Get directions": "দিকনির্দেশ পান",
+ "Home collection": "বাড়ি থেকে সংগ্রহ",
+ "Reports": "রিপোর্ট",
  "Dr. Soumyee Banerjee & Dr. Dibyendu Das · Raniganj, West Bengal ·": "ডা. সৌময়ী ব্যানার্জী ও ডা. দিব্যেন্দু দাস · রানীগঞ্জ, পশ্চিমবঙ্গ ·",
+ "Booking": "বুকিং",
+ "Book a test": "টেস্ট বুক করুন",
+ "Doctors": "ডাক্তার",
  "Contact": "যোগাযোগ",
+ "Get my report": "আমার রিপোর্ট নিন",
+ "Already given your sample? Fill this in and ask for your report on WhatsApp.": "নমুনা দেওয়া হয়ে গেছে? এটি পূরণ করে WhatsApp-এ রিপোর্ট চান।",
+ "Test date": "টেস্টের তারিখ",
+ "Choose the day the sample was given.": "যেদিন নমুনা দিয়েছেন সেই দিনটি বেছে নিন।",
+ "Ask for my report on WhatsApp": "WhatsApp-এ আমার রিপোর্ট চান",
+ "Opens WhatsApp with your message ready to send. For an urgent report, call": "আপনার মেসেজ তৈরি অবস্থায় WhatsApp খুলবে। জরুরি রিপোর্টের জন্য কল করুন",
  "Day": "দিন",
  "Evening": "সন্ধ্যা",
+ "Review booking": "বুকিং দেখুন",
+ "Time": "সময়",
+ "Details": "তথ্য",
+ "When and where?": "কখন ও কোথায়?",
+ "and tap “Add”, or pick a": "এবং “যোগ করুন”-এ ট্যাপ করুন, অথবা নিচে একটি",
+ "Today": "আজ",
+ "Tomorrow": "আগামীকাল",
+ "Any day": "যেকোনো দিন",
+ "Where should we take the sample?": "নমুনা কোথায় নেওয়া হবে?",
+ "At the centre": "সেন্টারে",
+ "Doctor's Colony, Rambagan": "ডক্টরস কলোনি, রামবাগান",
+ "Back": "পিছনে",
+ "Your WhatsApp message": "আপনার WhatsApp মেসেজ",
+ "This is what we will receive. It is sent only when you press send in WhatsApp.": "আমরা এই মেসেজটি পাব। WhatsApp-এ সেন্ড চাপলে তবেই এটি পাঠানো হবে।",
  "24x7 Open Lab": "২৪x৭ খোলা ল্যাব",
  "24x7 Open Lab.": "২৪x৭ খোলা ল্যাব।",
  "Supreme": "সুপ্রিম",
@@ -669,7 +918,6 @@ var TEXT_BN={
  "Our lab": "আমাদের ল্যাব",
  "Lab": "ল্যাব",
  "24x7": "২৪x৭",
- "Directions": "দিকনির্দেশ",
  "Physician – Cardiologist": "ফিজিশিয়ান – কার্ডিওলজিস্ট",
  "Mon – Friday, 11 AM to 5 PM": "সোম – শুক্র, সকাল 11টা থেকে বিকেল 5টা",
  "Mon – Friday": "সোম – শুক্র",
@@ -681,15 +929,33 @@ var ATTR_BN={
  "Main": "প্রধান",
  "Supreme Diagnostics, Raniganj — home": "সুপ্রিম ডায়াগনস্টিকস, রানীগঞ্জ — হোম",
  "Call Supreme Diagnostics": "সুপ্রিম ডায়াগনস্টিকসে কল করুন",
+ "Filter tests by category": "বিভাগ অনুযায়ী টেস্ট ছাঁকুন",
  "Quick actions": "দ্রুত কাজ",
  "Menu": "মেনু",
+ "Your booking list": "আপনার বুকিং তালিকা",
  "Drag to compare day and evening": "দিন ও সন্ধ্যার ছবি দেখতে টানুন",
+ "Search tests — try “thyroid” or “sugar”": "টেস্ট খুঁজুন — যেমন “thyroid” বা “sugar”",
+ "e.g. Rina Das": "যেমন: রীনা দাস",
+ "10-digit mobile number": "10 অঙ্কের মোবাইল নম্বর",
  "Supreme Diagnostics centre in Raniganj in the daytime — blue signboard reading Quality with Affordability and 24x7 Open Lab": "দিনের বেলায় রানীগঞ্জে সুপ্রিম ডায়াগনস্টিকস সেন্টার — নীল সাইনবোর্ডে লেখা Quality with Affordability ও 24x7 Open Lab",
  "Supreme Diagnostics entrance in the evening with the illuminated signboard and marigold garlands": "সন্ধ্যায় সুপ্রিম ডায়াগনস্টিকসের প্রবেশপথ, আলোকিত সাইনবোর্ড ও গাঁদা ফুলের মালাসহ"
 };
-var lang="en";
-function bn(){return lang==="bn"}
-function $(id){return document.getElementById(id)}
+var CAT_BN={"All":"সব","Blood":"রক্ত","Diabetes":"ডায়াবেটিস","Thyroid":"থাইরয়েড","Heart":"হার্ট","Liver/Kidney":"লিভার/কিডনি","Fever/Infection":"জ্বর/সংক্রমণ","Vitamin":"ভিটামিন"};
+var VAL_BN={"Blood":"রক্ত","Blood · 8–10 hrs fasting":"রক্ত · 8–10 ঘণ্টা খালি পেটে","Blood · 2 hrs after meal":"রক্ত · খাবারের 2 ঘণ্টা পরে","Blood · 10–12 hrs fasting":"রক্ত · 10–12 ঘণ্টা খালি পেটে","At the centre":"সেন্টারে","Urine":"প্রস্রাব"};
+var TIME_BN={"Morning (7–10 AM)":"সকাল (7–10 AM)","Late morning (10 AM–1 PM)":"বেলা (10 AM–1 PM)","Afternoon (1–5 PM)":"দুপুর (1–5 PM)","Evening (5–9 PM)":"সন্ধ্যা (5–9 PM)","As soon as possible":"যত তাড়াতাড়ি সম্ভব"};
+function catLabel(c){return bn()?(CAT_BN[c]||c):c}
+function valLabel(v){return bn()?(VAL_BN[v]||v):v}
+function pkgDisplay(name){
+  if(!bn())return name;
+  for(var i=0;i<PACKAGES.length;i++){if(name===PACKAGES[i].n+" package")return PACKAGES[i].nb+" প্যাকেজ"}
+  return name;
+}
+function trSub(sub){
+  if(!bn())return sub;
+  var m=sub.match(/^(\d+) tests included$/);
+  if(m)return m[1]+"টি টেস্ট অন্তর্ভুক্ত";
+  return valLabel(sub);
+}
 /* Capture static copy once, then swap EN <-> বাংলা in place */
 var staticNodes=[],staticAttrs=[];
 (function captureStatic(){
@@ -724,9 +990,292 @@ function setLang(next){
   if(lang===next)return;
   lang=next;
   applyStatic();
+  Array.prototype.forEach.call(document.getElementById("chips").children,function(b){
+    b.textContent=catLabel(b.getAttribute("data-cat"));
+  });
+  renderAll();
 }
-$("langEn").addEventListener("click",function(){setLang("en")});
-$("langBn").addEventListener("click",function(){setLang("bn")});
+document.getElementById("langEn").addEventListener("click",function(){setLang("en")});
+document.getElementById("langBn").addEventListener("click",function(){setLang("bn")});
+
+
+
+function $(id){return document.getElementById(id)}
+var toastTimer;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+function L(en,b){return bn()?b:en}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+var CHEV='<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+var TICK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>';
+
+/* ---- Items: tests and packages are both known by name ---- */
+function findTest(name){return TESTS.filter(function(t){return t.n===name||t.n.indexOf(name+" (")===0})[0]}
+function findPack(name){return PACKAGES.filter(function(p){return p.n+" package"===name})[0]}
+function packTests(p){return p.items.map(findTest)}
+function subOf(name){
+  var p=findPack(name);if(p)return p.items.length+" tests included";
+  var t=findTest(name);return t.s;
+}
+function sampleOf(t){return valLabel(t.s.split(" · ")[0])}
+function prepOf(t){return t.s.split(" · ")[1]||""}
+var PREP_BN={"8–10 hrs fasting":"8–10 ঘণ্টা খালি পেটে","10–12 hrs fasting":"10–12 ঘণ্টা খালি পেটে","2 hrs after meal":"খাবারের 2 ঘণ্টা পরে"};
+function prepLabel(p){return bn()?(PREP_BN[p]||p):p}
+/* Longest fasting time and after-meal need across everything chosen */
+function bookingPrep(){
+  var all=[];
+  selected.forEach(function(n){var p=findPack(n);all=all.concat(p?packTests(p):[findTest(n)])});
+  var preps=all.map(prepOf);
+  return {fast:preps.indexOf("10–12 hrs fasting")>-1?"10–12":preps.indexOf("8–10 hrs fasting")>-1?"8–10":"",meal:preps.indexOf("2 hrs after meal")>-1};
+}
+
+/* The chosen list survives a refresh. Only test names are kept, never patient details. */
+var STORE="supreme-booking";
+try{(JSON.parse(localStorage.getItem(STORE))||[]).forEach(function(n){if(typeof n==="string"&&(findPack(n)||TESTS.some(function(t){return t.n===n}))&&selected.indexOf(n)<0)selected.push(n)})}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(selected))}catch(e){}}
+
+function isSelected(name){return selected.indexOf(name)>-1}
+function toggleItem(name){
+  if(isSelected(name)){selected=selected.filter(function(x){return x!==name});toast(L(name+" removed",pkgDisplay(name)+" সরানো হয়েছে"))}
+  else{selected.push(name);toast(L(name+" added to booking",pkgDisplay(name)+" বুকিংয়ে যোগ হয়েছে"))}
+  save();sync();
+}
+/* Every Add button for an item, wherever it is on the page, stays in step */
+function addButton(name){
+  var b=el("button","btn btn-outline btn-sm add-btn");b.type="button";b.setAttribute("data-item",name);
+  b.addEventListener("click",function(){toggleItem(name)});paintButton(b);return b;
+}
+function paintButton(b){
+  var name=b.getAttribute("data-item"),on=isSelected(name),d=pkgDisplay(name);
+  b.classList.toggle("added",on);
+  b.textContent=on?L("✓ Added","✓ যোগ হয়েছে"):L("Add","যোগ করুন");
+  b.setAttribute("aria-label",on?L("Added: "+d+". Tap to remove",d+" যোগ হয়েছে। সরাতে ট্যাপ করুন"):L("Add "+d+" to booking",d+" বুকিংয়ে যোগ করুন"));
+  var row=b.closest(".trow");if(row)row.classList.toggle("on",on);
+}
+function sync(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-item]"),paintButton);
+  renderSelected();renderBooking();
+}
+
+/* ---- Test list ---- */
+CATS.forEach(function(c){
+  var b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("data-cat",c);b.textContent=catLabel(c);
+  b.setAttribute("aria-pressed",c===activeCat?"true":"false");
+  b.addEventListener("click",function(){
+    activeCat=c;
+    Array.prototype.forEach.call($("chips").children,function(x){x.setAttribute("aria-pressed",x.getAttribute("data-cat")===c?"true":"false")});
+    renderTests();
+  });
+  $("chips").appendChild(b);
+});
+$("search").addEventListener("input",function(e){query=e.target.value.trim().toLowerCase();renderTests()});
+var FIRST=6,showAll=false,openTests={};
+$("showAll").addEventListener("click",function(){
+  showAll=!showAll;renderTests();
+  if(showAll)$("testGrid").children[FIRST].querySelector(".tinfo").focus({preventScroll:true});
+  else $("tests").scrollIntoView();
+});
+function renderTests(){
+  var list=TESTS.filter(function(t){
+    var inCat=activeCat==="All"||t.c===activeCat;
+    var hay=(t.n+" "+t.c+" "+(CAT_BN[t.c]||"")+" "+t.k).toLowerCase();
+    return inCat&&(!query||hay.indexOf(query)>-1);
+  });
+  var whole=activeCat==="All"&&!query,shown=whole&&!showAll?list.slice(0,FIRST):list;
+  $("resultCount").textContent=shown.length<list.length
+    ? L("Showing "+shown.length+" of "+list.length+" tests",list.length+"টির মধ্যে "+shown.length+"টি টেস্ট দেখানো হচ্ছে")
+    : bn()
+    ? list.length+"টি টেস্ট"+(activeCat==="All"?"":" — "+catLabel(activeCat)+" বিভাগে")+(query?" — “"+query+"” মিলেছে":"")
+    : list.length+(list.length===1?" test":" tests")+(activeCat==="All"?"":" in "+activeCat)+(query?" matching “"+query+"”":"");
+  $("showAll").hidden=!whole;
+  $("showAll").textContent=showAll?L("Show fewer tests","কম টেস্ট দেখান"):L("Show all "+list.length+" tests","সব "+list.length+"টি টেস্ট দেখান");
+  $("emptyState").hidden=list.length>0;
+  var grid=$("testGrid");grid.innerHTML="";
+  shown.forEach(function(t){
+    var id="t-"+TESTS.indexOf(t),row=el("article","trow"),main=el("div","tmain");
+    var info=el("button","tinfo");info.type="button";info.setAttribute("aria-controls",id);
+    info.innerHTML='<span class="tx"><b></b><small></small></span>'+CHEV;
+    info.querySelector("b").textContent=t.n;
+    info.querySelector("small").textContent=sampleOf(t)+(prepOf(t)?" · "+prepLabel(prepOf(t)):"");
+    var more=el("dl","tmore");more.id=id;
+    var inP=PACKAGES.filter(function(p){return packTests(p).indexOf(t)>-1}).map(function(p){return L(p.n,p.nb)});
+    [[L("Sample","নমুনা"),sampleOf(t)],
+     [L("Before the test","টেস্টের আগে"),prepOf(t)?prepLabel(prepOf(t)):L("No fasting listed. Ask us if unsure.","খালি পেটের উল্লেখ নেই। নিশ্চিত না হলে জিজ্ঞেস করুন।")],
+     inP.length?[L("Also in","এই প্যাকেজেও আছে"),inP.join(", ")]:null].forEach(function(r){
+      if(r){more.appendChild(el("dt","",r[0]));more.appendChild(el("dd","",r[1]))}
+    });
+    function paint(){info.setAttribute("aria-expanded",openTests[t.n]?"true":"false");more.hidden=!openTests[t.n]}
+    info.addEventListener("click",function(){openTests[t.n]=!openTests[t.n];paint()});paint();
+    main.appendChild(info);row.appendChild(main);
+    var add=addButton(t.n);main.appendChild(add);paintButton(add);
+    row.appendChild(more);grid.appendChild(row);
+  });
+}
+
+/* ---- Packages and comparison ---- */
+function renderPackages(){
+  var grid=$("packGrid");grid.innerHTML="";
+  PACKAGES.forEach(function(p){
+    var card=el("article","pack"+(p.featured?" featured":""));
+    card.appendChild(el("span","tag",L(p.tag,p.tagb)));
+    card.appendChild(el("h3","",L(p.n,p.nb)));
+    card.appendChild(el("p","for",L(p.f,p.fb)));
+    var ul=el("ul");
+    p.items.forEach(function(i){var li=el("li");li.innerHTML=TICK;li.appendChild(el("span","",i));ul.appendChild(li)});
+    card.appendChild(ul);card.appendChild(el("div","spacer"));
+    card.appendChild(el("p","price",L("Call for price","দাম জানতে কল করুন")));
+    card.appendChild(addButton(p.n+" package"));grid.appendChild(card);
+  });
+  renderCompare();
+}
+var cmpOpen=false;
+$("cmpToggle").addEventListener("click",function(){cmpOpen=!cmpOpen;renderCompare()});
+function renderCompare(){
+  var box=$("cmpBox"),btn=$("cmpToggle");
+  btn.textContent=cmpOpen?L("Hide comparison","তুলনা লুকান"):L("Compare the three packages","তিনটি প্যাকেজ তুলনা করুন");
+  btn.setAttribute("aria-expanded",cmpOpen?"true":"false");box.hidden=!cmpOpen;box.innerHTML="";
+  if(!cmpOpen)return;
+  var tb=el("table"),cap=el("caption","sr",L("Tests in each package","প্রতিটি প্যাকেজের টেস্ট")),hd=el("thead"),hr=el("tr"),bd=el("tbody");
+  function th(txt,scope){var h=el("th","",txt);h.scope=scope;return h}
+  hr.appendChild(th(L("Test","টেস্ট"),"col"));
+  PACKAGES.forEach(function(p){hr.appendChild(th(L(p.n,p.nb),"col"))});hd.appendChild(hr);
+  TESTS.forEach(function(t){
+    var has=PACKAGES.map(function(p){return packTests(p).indexOf(t)>-1});
+    if(has.indexOf(true)<0)return;
+    var tr=el("tr");tr.appendChild(th(t.n,"row"));
+    has.forEach(function(y){
+      var td=el("td",y?"":"no");
+      td.innerHTML=y?TICK:'<span aria-hidden="true">–</span>';
+      td.appendChild(el("span","sr",y?L("Included","আছে"):L("Not included","নেই")));tr.appendChild(td);
+    });
+    bd.appendChild(tr);
+  });
+  tb.appendChild(cap);tb.appendChild(hd);tb.appendChild(bd);box.appendChild(tb);
+}
+
+/* ---- Booking list and the summary that follows the visitor ---- */
+function renderSelected(){
+  var ul=$("selList");ul.innerHTML="";
+  $("selEmpty").style.display=selected.length?"none":"block";
+  $("barCount").textContent=selected.length;
+  selected.forEach(function(name){
+    var li=el("li"),nm=el("span","nm",pkgDisplay(name));nm.appendChild(el("span","sm",trSub(subOf(name))));
+    var rm=el("button","remove",L("Remove","সরান"));rm.type="button";
+    rm.setAttribute("aria-label",L("Remove "+name+" from booking",pkgDisplay(name)+" বুকিং থেকে সরান"));
+    rm.addEventListener("click",function(){toggleItem(name);$("bookForm").querySelector('[data-pane="1"] h3').focus({preventScroll:true})});
+    li.appendChild(nm);li.appendChild(rm);ul.appendChild(li);
+  });
+  var pr=bookingPrep(),bits=[];
+  if(pr.fast)bits.push(L("Fasting needed: "+pr.fast+" hours without food (water is fine).","খালি পেটে থাকতে হবে: "+pr.fast+" ঘণ্টা খাবার ছাড়া (জল খাওয়া চলবে)।"));
+  if(pr.meal)bits.push(L("One test is taken 2 hours after a meal.","একটি টেস্ট খাবারের 2 ঘণ্টা পরে নেওয়া হয়।"));
+  $("selPrep").hidden=!bits.length;$("selPrep").textContent=bits.join(" ");
+  var packs=selected.filter(findPack).length,tests=selected.length-packs,c=[];
+  if(tests)c.push(L(tests+(tests===1?" test":" tests"),tests+"টি টেস্ট"));
+  if(packs)c.push(L(packs+(packs===1?" package":" packages"),packs+"টি প্যাকেজ"));
+  $("trayCount").textContent=c.join(" + ");
+  $("trayPrep").textContent=pr.fast?L("Fasting: "+pr.fast+" hours",pr.fast+" ঘণ্টা খালি পেটে"):L("In your booking","আপনার বুকিংয়ে");
+  paintTray();
+}
+var bookingSeen=false,refit=function(){};
+function paintTray(){var show=selected.length>0&&!bookingSeen;if($("tray").hidden!==show)return;$("tray").hidden=!show;document.body.classList.toggle("has-tray",show);refit()}
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){bookingSeen=es[es.length-1].isIntersecting;paintTray()},{rootMargin:"0px 0px -25% 0px"}).observe($("booking"));
+
+/* ---- Booking in three steps, then WhatsApp ---- */
+/* The lab runs on India time, whatever the visitor's device says */
+function ist(days){return new Date(Date.now()+19800000+(days||0)*86400000)}
+function istDate(days){return ist(days).toISOString().slice(0,10)}
+var TIMES=[["Morning (7–10 AM)",10],["Late morning (10 AM–1 PM)",13],["Afternoon (1–5 PM)",17],["Evening (5–9 PM)",21],["As soon as possible",24]];
+var step=1,timeVal=TIMES[0][0];
+$("date").min=istDate(0);$("date").value=istDate(1);
+function renderTimes(){
+  var today=$("date").value===istDate(0),hr=ist().getUTCHours(),box=$("times");
+  var past=function(t){return today&&hr>=t[1]};
+  if(TIMES.some(function(t){return t[0]===timeVal&&past(t)}))timeVal=TIMES.filter(function(t){return !past(t)})[0][0];
+  box.innerHTML="";
+  TIMES.forEach(function(t){
+    var l=el("label","opt"),i=el("input");i.type="radio";i.name="time";i.value=t[0];i.checked=t[0]===timeVal;i.disabled=past(t);
+    i.addEventListener("change",function(){timeVal=t[0];renderPreview()});
+    l.appendChild(i);l.appendChild(el("span","",L(t[0],TIME_BN[t[0]])));box.appendChild(l);
+  });
+}
+function paintDays(){
+  var v=$("date").value;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-day]"),function(b){
+    var d=b.getAttribute("data-day");
+    b.setAttribute("aria-pressed",(d==="any"?!v:v===istDate(+d))?"true":"false");
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-day]"),function(b){
+  b.addEventListener("click",function(){var d=b.getAttribute("data-day");$("date").value=d==="any"?"":istDate(+d);dateChanged()});
+});
+function dateChanged(){paintDays();renderTimes();renderPreview()}
+$("date").addEventListener("change",function(){if(this.value&&this.value<this.min)this.value=this.min;dateChanged()});
+Array.prototype.forEach.call(document.querySelectorAll('[name="place"]'),function(r){r.addEventListener("change",renderPreview)});
+
+function cleanPhone(){return $("phone").value.replace(/[\s-]/g,"").replace(/^\+91/,"").replace(/^91(?=\d{10}$)/,"").replace(/^0(?=\d{10}$)/,"")}
+function message(){
+  var name=$("name").value.trim()||"…",phone=cleanPhone()||"…",home=$("home").checked;
+  var dateStr=L("Flexible","যেকোনো দিন চলবে"),v=$("date").value;
+  if(v)dateStr=new Date(v+"T00:00:00").toLocaleDateString(L("en-IN","bn-IN"),{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  var lines=bn()?["নমস্কার Supreme Diagnostics, আমি একটি টেস্ট বুক করতে চাই।","","রোগী: "+name,"মোবাইল: "+phone,"টেস্টসমূহ:"]
+    :["Hello Supreme Diagnostics, I want to book a test.","","Patient: "+name,"Mobile: "+phone,"Tests:"];
+  if(selected.length)selected.forEach(function(x){lines.push("• "+pkgDisplay(x))});else lines.push("• …");
+  if(bn())lines.push("পছন্দের সময়: "+dateStr+", "+TIME_BN[timeVal],"বাড়ি থেকে নমুনা সংগ্রহ: "+(home?"হ্যাঁ":"না, আমি সেন্টারে আসব"),"অনুগ্রহ করে সময় ও মোট দাম নিশ্চিত করুন। ধন্যবাদ।");
+  else lines.push("Preferred: "+dateStr+", "+timeVal,"Home sample collection: "+(home?"Yes":"No, I will visit the centre"),"Please confirm the time and total price. Thank you.");
+  return lines.join("\n");
+}
+function renderPreview(){$("bubble").textContent=message()}
+function renderBooking(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pane]"),function(p){p.hidden=+p.getAttribute("data-pane")!==step});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-step]"),function(b){
+    var n=+b.getAttribute("data-step");b.classList.toggle("done",n<step);
+    if(n===step)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+  });
+  $("backBtn").hidden=step===1;$("backBtn").style.display=step===1?"none":"";
+  $("waBtn").textContent=step===1?L("Choose a time","সময় বেছে নিন"):step===2?L("Add your details","আপনার তথ্য দিন"):L("Send booking on WhatsApp","WhatsApp-এ বুকিং পাঠান");
+  $("preview").classList.toggle("early",step<3);
+  renderPreview();
+}
+function goStep(n){
+  if(n>1&&!selected.length){
+    step=1;renderBooking();
+    toast(L("Add at least one test or package first","আগে অন্তত একটি টেস্ট বা প্যাকেজ যোগ করুন"));$("tests").scrollIntoView();return;
+  }
+  step=n;renderBooking();
+  $("bookForm").querySelector('[data-pane="'+n+'"] h3').focus({preventScroll:true});
+  if($("bookForm").getBoundingClientRect().top<72)$("booking").querySelector(".book-grid").scrollIntoView();
+}
+$("prog").addEventListener("click",function(e){var b=e.target.closest("[data-step]");if(b)goStep(+b.getAttribute("data-step"))});
+$("backBtn").addEventListener("click",function(){goStep(step-1)});
+function setInvalid(id,bad){$("f-"+id).classList.toggle("invalid",bad);$(id).setAttribute("aria-invalid",bad?"true":"false");return !bad}
+$("bookForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(step<3||!selected.length){goStep(Math.min(step+1,3));return}
+  var okName=setInvalid("name",$("name").value.trim().length<2);
+  var okPhone=setInvalid("phone",!/^[6-9]\d{9}$/.test(cleanPhone()));
+  if(!okName){$("name").focus();return}
+  if(!okPhone){$("phone").focus();return}
+  window.open("https://wa.me/917074380662?text="+encodeURIComponent(message()),"_blank","noopener");
+  toast(L("Opening WhatsApp with your booking…","WhatsApp খুলছে, আপনার বুকিংসহ…"));
+});
+["name","phone"].forEach(function(id){
+  $(id).addEventListener("input",function(){setInvalid(id,false);renderPreview()});
+});
+
+/* ---- Get my report ---- */
+$("rdate").max=istDate(0);
+$("reportForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("rname").value.trim(),v=$("rdate").value;
+  var okName=setInvalid("rname",name.length<2),okDate=setInvalid("rdate",!v||v>istDate(0));
+  if(!okName){$("rname").focus();return}
+  if(!okDate){$("rdate").focus();return}
+  var d=new Date(v+"T00:00:00").toLocaleDateString(L("en-IN","bn-IN"),{day:"numeric",month:"short",year:"numeric"});
+  var msg=bn()?["নমস্কার Supreme Diagnostics, আমার রিপোর্টটি পাঠাবেন।","","রোগী: "+name,"টেস্টের তারিখ: "+d,"ধন্যবাদ।"]
+    :["Hello Supreme Diagnostics, please send my report.","","Patient: "+name,"Test date: "+d,"Thank you."];
+  window.open("https://wa.me/917074380662?text="+encodeURIComponent(msg.join("\n")),"_blank","noopener");
+  toast(L("Opening WhatsApp with your request…","WhatsApp খুলছে, আপনার অনুরোধসহ…"));
+});
+["rname","rdate"].forEach(function(id){$(id).addEventListener("input",function(){setInvalid(id,false)})});
 
 /* ---- Menu ---- */
 function setMenu(open){$("navLinks").classList.toggle("open",open);$("menuBtn").setAttribute("aria-expanded",open?"true":"false")}
@@ -734,6 +1283,7 @@ $("menuBtn").addEventListener("click",function(){setMenu(!$("navLinks").classLis
 $("navLinks").addEventListener("click",function(e){if(e.target.closest("a"))setMenu(false)});
 document.addEventListener("click",function(e){if(!e.target.closest("nav"))setMenu(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("navLinks").classList.contains("open")){setMenu(false);$("menuBtn").focus()}});
+$("navHome").addEventListener("click",function(){$("home").checked=true;renderPreview();toast(L("Home collection selected","বাড়ি থেকে সংগ্রহ বেছে নেওয়া হয়েছে"))});
 
 /* ---- Day / evening photo slider ---- */
 function setPhoto(v){$("dn").style.setProperty("--pos",v+"%")}
@@ -750,10 +1300,11 @@ $("dnRange").addEventListener("input",function(){setPhoto(this.value)});
   var bar=document.querySelector(".action-bar");
   /* Content taller than the screen slides up during its scene instead of being cut off */
   function fit(){
-    var under=bar.offsetHeight?bar.offsetHeight+24:16;
+    var tray=$("tray"),under=(bar.offsetHeight?bar.offsetHeight+24:16)+(bar.offsetHeight&&!tray.hidden?tray.offsetHeight+8:0);
     var over=scenes.map(function(s){var w=s.el.querySelector(".pin > .duo");s.pin=s.el.querySelector(".pin").clientHeight;return w?Math.max(0,w.offsetTop+w.offsetHeight+under-s.pin):0});
     scenes.forEach(function(s,i){s.el.style.setProperty("--over",over[i])});
   }
+  refit=fit;
   var last=0;
   function frame(now){
     busy=false;var more=false,h=innerHeight;shell.classList.toggle("on",scrollY>20);
@@ -780,6 +1331,9 @@ $("dnRange").addEventListener("input",function(){setPhoto(this.value)});
   $("langEn").addEventListener("click",function(){fit();wake()});$("langBn").addEventListener("click",function(){fit();wake()});
   fit();wake();
 })();
+
+function renderAll(){renderTests();renderPackages();renderTimes();paintDays();sync()}
+renderAll();
 </script>
 </body>
 </html>
